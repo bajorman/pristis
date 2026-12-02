@@ -33,7 +33,7 @@ export const en = {
   meta: {
     title: "Pristis Management — AI system reviews, IT project rescue, fractional CTO",
     description:
-      "Independent help for CEOs and technology leaders: assessing the quality and cost of AI systems before they scale, recovering troubled IT projects, and fractional or interim CTO leadership. B2B, in English and Polish.",
+      "Independent help for CEOs and technology leaders: assessing the quality, cost and control of AI systems and agents before they scale, recovering troubled IT projects, and fractional or interim CTO leadership. B2B, in English and Polish.",
     ogTitle: "Pristis Management — get AI ready for production, get projects back on track",
     ogLocale: "en_GB",
     privacyTitle: "Privacy",
@@ -62,7 +62,7 @@ export const en = {
       {
         id: "ai-health-check",
         offer: "AI system review",
-        note: "After an AI pilot",
+        note: "After an AI or agent pilot",
         result: "Quality, cost and a list of fixes in 2 weeks",
         icon: "pulse",
       },
@@ -77,7 +77,7 @@ export const en = {
         id: "fractional-cto",
         offer: "Fractional CTO",
         note: "A gap in technology leadership",
-        result: "Senior leadership a few days a month",
+        result: "Technology and AI leadership a few days a month",
         icon: "compass",
       },
     ],
@@ -103,16 +103,16 @@ export const en = {
         a: "Without a test set and quality metrics, nobody knows. That is why AI work starts with evaluation — then the board decides on facts, not on a demo.",
       },
       {
-        q: "“Our developers use AI coding assistants. Is it actually paying off?”",
-        a: "Often nobody measures it. Clear rules for security and code quality, plus a few honest metrics, show where the gain is real — and where it is only a feeling.",
+        q: "“We want AI agents that take actions in our systems. How do we stay in control?”",
+        a: "An agent is not a chatbot: it acts in your systems. Before it gets access, it needs a clear scope, human approval for the steps that matter, a log of its actions, cost limits — and tests on real cases.",
       },
       {
         q: "“We need a CTO, but not full-time. Is that possible?”",
         a: "Yes. A fractional CTO works a few days a month on strategy, architecture, the team and delivery — and an interim CTO bridges the gap until you hire.",
       },
       {
-        q: "“Our teams are agile, yet every larger change needs five teams and still slips. Why?”",
-        a: "Usually it is the structure and the dependencies between teams, not the people — and nobody coordinates across them. It can be diagnosed and fixed step by step.",
+        q: "“The project is late, the budget is running out, and every report says ‘almost done’. What now?”",
+        a: "You need an independent view: where the project really stands, what blocks it, and a recovery plan you can defend in front of the board. That usually takes two weeks.",
       },
     ],
   },
@@ -144,8 +144,8 @@ export const en = {
             format: "6–12 weeks · project",
           },
           {
-            title: "Production readiness (LLMOps)",
-            text: "The next step after an AI system review: acceptance criteria, guardrails and protection against prompt injection, monitoring, runbooks and a named owner of the system.",
+            title: "Production readiness for AI and agents (LLMOps)",
+            text: "The next step after an AI system review: acceptance criteria, guardrails and protection against prompt injection, monitoring, runbooks and a named owner. For agents also the scope of their permissions, human approval of key actions, an action log and cost limits.",
             format: "3–6 weeks",
           },
           {
@@ -205,13 +205,13 @@ export const en = {
     cta: "Ask about this",
     featuredTitle: "Most clients start here",
     moreTitle: "Other engagements",
-    moreNote: "Narrower or follow-on steps, usually after one of the three above.",
+    moreNote: "Narrower or follow-on steps, often after one of the three above.",
     featured: [
       {
         id: "ai-health-check",
         title: "AI system review",
         time: "2 weeks",
-        text: "For CTOs and product owners after a pilot. One system or process, a test sample of real cases: answer quality, cost per request, latency, security and monitoring. You get a list of fixes ranked by impact and a recommendation for the next step.",
+        text: "For CTOs and product owners after a pilot. One assistant, agent or process, tested on a sample of real cases: answer quality, cost per request, latency, security and monitoring — and for agents, permissions, approvals and the action log. You get a list of fixes ranked by impact and a recommendation for the next step.",
         icon: "pulse",
       },
       {
@@ -225,7 +225,7 @@ export const en = {
         id: "fractional-cto",
         title: "Fractional CTO",
         time: "from 2 days a month",
-        text: "Senior technology leadership without a full-time hire: architecture, priorities, the team and delivery, decided together with you in a fixed rhythm. A broader mandate needs more time each month, agreed up front.",
+        text: "Senior technology leadership without a full-time hire: architecture, priorities, the team and delivery, decided together with you in a fixed rhythm. Also as the leader of your AI programme (a fractional Chief AI Officer). A broader mandate needs more time each month, agreed up front.",
         icon: "compass",
       },
     ] as Entry[],
@@ -264,13 +264,6 @@ export const en = {
         time: "3–6 weeks",
         text: "A review of your cloud and AI model bills, with savings you can implement and measure. If the fee is linked to savings, we first agree the baseline, volumes, discounts, cost of change, measurement period and quality.",
         icon: "chart",
-      },
-      {
-        id: "rd-review",
-        title: "Technical R&D review (Poland)",
-        time: "1–2 weeks",
-        text: "For companies taxed in Poland: I help IT and R&D teams reconstruct and document how the work on software was done — project cards, a list of evidence sources and the gaps to fill. The material goes to you and your tax adviser, who assesses the R&D tax relief (ulga B+R) separately.",
-        icon: "coins",
       },
     ] as Entry[],
   },

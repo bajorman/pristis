@@ -7,7 +7,7 @@ export const pl: Content = {
   meta: {
     title: "Pristis Management — przegląd systemów AI, ratowanie projektów IT, fractional CTO",
     description:
-      "Niezależne wsparcie dla prezesów i liderów technologii: ocena jakości i kosztu systemów AI przed skalowaniem, ratowanie zagrożonych projektów IT oraz przywództwo technologiczne jako fractional lub interim CTO. Wyłącznie B2B.",
+      "Niezależne wsparcie dla prezesów i liderów technologii: ocena jakości, kosztu i kontroli systemów oraz agentów AI przed skalowaniem, ratowanie zagrożonych projektów IT oraz przywództwo technologiczne jako fractional lub interim CTO. Wyłącznie B2B.",
     ogTitle: "Pristis Management — AI gotowe do wdrożenia, projekty IT z powrotem na torach",
     ogLocale: "pl_PL",
     privacyTitle: "Prywatność",
@@ -34,7 +34,7 @@ export const pl: Content = {
       {
         id: "ai-health-check",
         offer: "Przegląd systemu AI",
-        note: "Po pilotażu AI",
+        note: "Po pilotażu AI lub agenta",
         result: "Jakość, koszt i lista poprawek w 2 tygodnie",
         icon: "pulse",
       },
@@ -49,7 +49,7 @@ export const pl: Content = {
         id: "fractional-cto",
         offer: "Fractional CTO",
         note: "Luka w przywództwie technologicznym",
-        result: "Doświadczony lider kilka dni w miesiącu",
+        result: "Lider technologii i AI kilka dni w miesiącu",
         icon: "compass",
       },
     ],
@@ -73,16 +73,16 @@ export const pl: Content = {
         a: "Bez zbioru testowego i miar jakości nikt tego nie wie. Dlatego praca z AI zaczyna się od ewaluacji – wtedy zarząd decyduje na podstawie faktów, a nie efektownego demo.",
       },
       {
-        q: "„Nasi programiści korzystają z asystentów AI. Czy to się naprawdę opłaca?”",
-        a: "Często nikt tego nie mierzy. Jasne zasady bezpieczeństwa i jakości kodu oraz kilka uczciwych miar pokazują, gdzie zysk jest realny, a gdzie to tylko wrażenie.",
+        q: "„Chcemy wdrożyć agentów AI, którzy sami wykonują działania w naszych systemach. Jak zachować kontrolę?”",
+        a: "Agent to nie chatbot: działa w Twoich systemach. Zanim dostanie dostęp, potrzebuje jasnego zakresu, zatwierdzania ważnych kroków przez człowieka, rejestru działań, limitów kosztów – i testów na realnych przypadkach.",
       },
       {
         q: "„Potrzebujemy CTO, ale nie na pełen etat. Da się tak?”",
         a: "Tak. Fractional CTO pracuje kilka dni w miesiącu nad strategią, architekturą, zespołem i dostarczaniem, a interim CTO wypełnia lukę do czasu zatrudnienia stałej osoby.",
       },
       {
-        q: "„Pracujemy zwinnie, a każda większa zmiana angażuje pięć zespołów i mimo to się opóźnia. Dlaczego?”",
-        a: "Zwykle winna jest struktura i zależności między zespołami, a nie ludzie – i to, że nikt nie koordynuje pracy między nimi. Da się to zdiagnozować i naprawić krok po kroku.",
+        q: "„Projekt jest opóźniony, budżet się kończy, a każdy raport mówi »prawie gotowe«. Co dalej?”",
+        a: "Potrzebne jest niezależne spojrzenie: gdzie projekt naprawdę jest, co go blokuje i jaki plan naprawczy obronisz przed zarządem. Zwykle zajmuje to dwa tygodnie.",
       },
     ],
   },
@@ -113,8 +113,8 @@ export const pl: Content = {
             format: "6–12 tygodni · projekt",
           },
           {
-            title: "Gotowość produkcyjna (LLMOps)",
-            text: "Kolejny etap po przeglądzie systemu AI: kryteria odbioru, zabezpieczenia i ochrona przed prompt injection, monitoring, procedury operacyjne i wskazany właściciel systemu.",
+            title: "Gotowość produkcyjna AI i agentów (LLMOps)",
+            text: "Kolejny etap po przeglądzie systemu AI: kryteria odbioru, zabezpieczenia i ochrona przed prompt injection, monitoring, procedury operacyjne i wskazany właściciel. Dla agentów także zakres uprawnień, zatwierdzanie kluczowych działań przez człowieka, rejestr działań i limity kosztów.",
             format: "3–6 tygodni",
           },
           {
@@ -172,13 +172,13 @@ export const pl: Content = {
     cta: "Zapytaj o to",
     featuredTitle: "Od tego zaczyna większość klientów",
     moreTitle: "Pozostałe formy współpracy",
-    moreNote: "Węższe lub kolejne kroki, zwykle po jednej z trzech form powyżej.",
+    moreNote: "Węższe lub kolejne kroki, często po jednej z trzech form powyżej.",
     featured: [
       {
         id: "ai-health-check",
         title: "Przegląd systemu AI",
         time: "2 tygodnie",
-        text: "Dla CTO i właścicieli produktu po pilotażu. Jeden system lub proces, próbka testowa z realnych przypadków: jakość odpowiedzi, koszt zapytania, czas odpowiedzi, bezpieczeństwo i monitoring. Dostajesz listę poprawek uszeregowaną według wpływu i rekomendację kolejnego kroku.",
+        text: "Dla CTO i właścicieli produktu po pilotażu. Jeden asystent, agent lub proces, sprawdzony na próbce realnych przypadków: jakość odpowiedzi, koszt zapytania, czas odpowiedzi, bezpieczeństwo i monitoring – a dla agentów uprawnienia, zatwierdzanie i rejestr działań. Dostajesz listę poprawek uszeregowaną według wpływu i rekomendację kolejnego kroku.",
         icon: "pulse",
       },
       {
@@ -192,7 +192,7 @@ export const pl: Content = {
         id: "fractional-cto",
         title: "Fractional CTO",
         time: "od 2 dni w miesiącu",
-        text: "Doświadczone przywództwo technologiczne bez zatrudniania na etat: architektura, priorytety, zespół i dostarczanie, decydowane razem z Tobą w stałym rytmie. Szerszy mandat wymaga więcej czasu w miesiącu, ustalonego na początku.",
+        text: "Doświadczone przywództwo technologiczne bez zatrudniania na etat: architektura, priorytety, zespół i dostarczanie, decydowane razem z Tobą w stałym rytmie. Także jako lider Twojego programu AI (fractional Chief AI Officer). Szerszy mandat wymaga więcej czasu w miesiącu, ustalonego na początku.",
         icon: "compass",
       },
     ] as Entry[],
@@ -231,13 +231,6 @@ export const pl: Content = {
         time: "3–6 tygodni",
         text: "Przegląd rachunków za chmurę i modele AI, z oszczędnościami, które da się wdrożyć i zmierzyć. Jeśli wynagrodzenie zależy od oszczędności, najpierw uzgadniamy punkt wyjścia, wolumeny, rabaty, koszty zmiany, okres pomiaru i jakość.",
         icon: "chart",
-      },
-      {
-        id: "rd-review",
-        title: "Techniczny przegląd B+R",
-        time: "1–2 tygodnie",
-        text: "Wspieram zespoły IT i R&D w odtworzeniu i udokumentowaniu przebiegu prac nad oprogramowaniem. Otrzymasz karty projektów, wykaz źródeł dowodów oraz listę luk do uzupełnienia. Materiał przekazujemy Tobie i Twojemu doradcy podatkowemu, który osobno ocenia ulgę B+R.",
-        icon: "coins",
       },
     ] as Entry[],
   },

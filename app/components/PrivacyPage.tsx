@@ -5,9 +5,8 @@ import SiteFooter from "./SiteFooter";
 
 // Privacy notice (GDPR art. 13) in both languages. The legal text is kept as
 // JSX per language rather than in the copy files, because it mixes links and
-// the e-mail address into the paragraphs. The R&D calculator runs only in the
-// browser; analytics is cookieless (Umami).
-const updated = { en: "23 November 2026", pl: "23 listopada 2026" };
+// the e-mail address into the paragraphs. Analytics is cookieless (Umami).
+const updated = { en: "2 December 2026", pl: "2 grudnia 2026" };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -70,8 +69,7 @@ function BodyEn({ email }: { email: React.ReactNode }) {
 
       <Section title="This website">
         <p>
-          This website does not use cookies. The R&amp;D relief simulation runs only in your browser: the amounts you
-          enter are not sent to me or stored anywhere.
+          This website does not use cookies.
         </p>
         <p>
           To understand how the website is used, I use Umami Cloud, a privacy-focused analytics service provided by
@@ -81,8 +79,7 @@ function BodyEn({ email }: { email: React.ReactNode }) {
           &ldquo;Request a call&rdquo; or an engagement). To tell visits apart, Umami derives a session identifier from,
           among other things, your IP address and browser details, combined with a value that changes regularly; your
           IP address itself is not stored, and the identifier cannot be used to recognise you over a longer period. I
-          see only aggregated statistics, never individual visitors. Amounts entered in the calculator are never
-          recorded. The analytics data is stored in Umami&apos;s EU data region and kept for 6 months. The legal
+          see only aggregated statistics, never individual visitors. The analytics data is stored in Umami&apos;s EU data region and kept for 6 months. The legal
           basis is my legitimate interest in understanding how the website is used and improving it (Article 6(1)(f)
           GDPR). Umami acts as my processor under its <Ext href={UMAMI}>privacy policy</Ext> and data processing
           agreement; some supporting services (such as content delivery and security) may involve processing outside
@@ -106,8 +103,7 @@ function BodyEn({ email }: { email: React.ReactNode }) {
       <Section title="Who receives your data">
         <p>
           Your data may be processed by providers of e-mail, IT, hosting and website analytics (Umami) services and by
-          my accounting office, acting on my behalf and under appropriate agreements. In R&amp;D tax relief projects,
-          data may be shared with a licensed tax adviser involved in the engagement.
+          my accounting office, acting on my behalf and under appropriate agreements.
         </p>
         <p>
           Where a service provider processes data outside the European Economic Area, the transfer is based on an
@@ -173,8 +169,7 @@ function BodyPl({ email }: { email: React.ReactNode }) {
 
       <Section title="Ta strona">
         <p>
-          Ta strona nie używa plików cookie. Symulacja ulgi B+R działa wyłącznie w Twojej przeglądarce: wpisane kwoty
-          nie są do mnie wysyłane ani nigdzie zapisywane.
+          Ta strona nie używa plików cookie.
         </p>
         <p>
           Aby wiedzieć, jak strona jest używana, korzystam z Umami Cloud – usługi analitycznej nastawionej na
@@ -184,8 +179,7 @@ function BodyPl({ email }: { email: React.ReactNode }) {
           kliknięcia kluczowych przycisków i linków (np. „Umów rozmowę” albo wybraną formę współpracy). Aby odróżnić
           wizyty, Umami tworzy identyfikator sesji m.in. z adresu IP i danych przeglądarki, połączonych z regularnie
           zmienianą wartością; sam adres IP nie jest zapisywany, a identyfikator nie pozwala rozpoznać Cię w dłuższym
-          okresie. Ja widzę wyłącznie zbiorcze statystyki, nigdy pojedynczych odwiedzających. Kwoty wpisane w
-          kalkulatorze nigdy nie są rejestrowane. Dane analityczne są przechowywane w regionie UE usługi
+          okresie. Ja widzę wyłącznie zbiorcze statystyki, nigdy pojedynczych odwiedzających. Dane analityczne są przechowywane w regionie UE usługi
           Umami przez 6 miesięcy. Podstawą prawną jest mój prawnie uzasadniony interes w rozumieniu, jak strona jest
           używana, i w jej ulepszaniu (art. 6 ust. 1 lit. f RODO). Umami działa jako podmiot przetwarzający na
           podstawie swojej <Ext href={UMAMI}>polityki prywatności</Ext> i umowy powierzenia przetwarzania danych;
@@ -211,8 +205,7 @@ function BodyPl({ email }: { email: React.ReactNode }) {
       <Section title="Kto otrzymuje Twoje dane">
         <p>
           Twoje dane mogą przetwarzać dostawcy usług poczty e-mail, IT, hostingu i analityki strony (Umami) oraz moje
-          biuro rachunkowe – w moim imieniu i na podstawie odpowiednich umów. W projektach dotyczących ulgi B+R dane
-          mogą zostać przekazane licencjonowanemu doradcy podatkowemu zaangażowanemu w zlecenie.
+          biuro rachunkowe – w moim imieniu i na podstawie odpowiednich umów.
         </p>
         <p>
           Jeśli dostawca usług przetwarza dane poza Europejskim Obszarem Gospodarczym, przekazanie opiera się na
