@@ -36,7 +36,7 @@ jobs:
           PAGES_BASE_PATH: ${{ vars.PAGES_BASE_PATH }}
           # "1" only in the test repository (pristis-test): adds noindex.
           SITE_PREVIEW: ${{ vars.SITE_PREVIEW }}
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
 
@@ -48,4 +48,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
