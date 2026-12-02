@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { Content } from "../content/en";
 import { asset, entryAnchor, paths, site } from "../site";
-import BrCalculator from "./BrCalculator";
 import ContactActions from "./ContactActions";
 import Icon from "./Icon";
 import SiteFooter from "./SiteFooter";
@@ -38,7 +37,7 @@ function Check() {
   );
 }
 
-type Entry = Content["entries"]["groups"][number]["items"][number];
+type Entry = Content["entries"]["featured"][number];
 
 // One engagement card in the "Engagements" (#start) section.
 function EntryCard({ e, cta }: { e: Entry; cta: string }) {
@@ -149,7 +148,7 @@ function PillarDepth({
 
 // The home page, rendered once per language from that language's copy.
 export default function HomePage({ t }: { t: Content }) {
-  const { hero, facts, industries, problems, pillars, entries, aiExpertise, aiPrinciples, aiRd } = t;
+  const { hero, facts, industries, problems, pillars, entries, aiExpertise, aiPrinciples, cases } = t;
   const { leadership, orgPrinciples, steps, models, about, bookshelf, faq, contact, ui } = t;
   const other = t.locale === "en" ? "pl" : "en";
 
@@ -341,7 +340,7 @@ export default function HomePage({ t }: { t: Content }) {
           </div>
         </section>
 
-        {/* Engagements: concrete ways to start, grouped by the pillar they lead into */}
+        {/* Engagements: the three main ways to start, the others folded below */}
         <section id="start" className="bg-stone/60">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
             <SectionTitle
@@ -354,42 +353,79 @@ export default function HomePage({ t }: { t: Content }) {
               }
             />
             <p className="-mt-6 mb-12 max-w-3xl text-lg leading-relaxed text-muted">{entries.lead}</p>
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-8">
-              {entries.groups.map((g) => (
-                <div key={g.id} id={entryAnchor(g.id)}>
-                  <div className="mb-5 flex items-center gap-3 border-b-2 border-ink pb-4">
-                    <span className="inline-flex rounded-xl bg-ink p-2 text-copper-light">
-                      <Icon name={g.icon} className="size-5" />
-                    </span>
-                    <p className="text-sm text-muted">
-                      {entries.leadsTo}{" "}
-                      <span className="font-serif text-xl font-medium text-ink">{g.pillar}</span>
-                    </p>
-                  </div>
-                  <div className="grid gap-4">
-                    {g.items.map((e) => (
-                      <EntryCard key={e.id} e={e} cta={entries.cta} />
-                    ))}
-                  </div>
-                </div>
+            <p className="mb-5 border-b-2 border-ink pb-4 font-serif text-xl font-medium text-ink">
+              {entries.featuredTitle}
+            </p>
+            <div className="grid gap-4 lg:grid-cols-3">
+              {entries.featured.map((e) => (
+                <EntryCard key={e.id} e={e} cta={entries.cta} />
               ))}
             </div>
-            <div className="mt-12">
-              <p className="mb-5 border-b-2 border-ink pb-4 font-serif text-xl font-medium text-ink">
-                {entries.shared.title}
-              </p>
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {entries.shared.items.map((e) => (
+            <details className="group mt-12">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 border-b-2 border-ink pb-4 [&::-webkit-details-marker]:hidden">
+                <span>
+                  <span className="block font-serif text-xl font-medium text-ink">
+                    {entries.moreTitle} ({entries.more.length})
+                  </span>
+                  <span className="mt-1 block text-sm text-muted">{entries.moreNote}</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 text-2xl leading-none text-copper transition group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {entries.more.map((e) => (
                   <EntryCard key={e.id} e={e} cta={entries.cta} />
                 ))}
               </div>
-            </div>
+            </details>
             <p className="mt-8 text-sm text-muted">{ui.timeNote}</p>
           </div>
         </section>
 
         {/* What stands behind each pillar */}
         <PillarDepth id="ai" expertise={aiExpertise} principles={aiPrinciples} />
+
+        {/* Own AI projects: evidence behind pillar 01 */}
+        <section id="ai-work" className="grain bg-navy text-white">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+            <SectionTitle
+              light
+              kicker={cases.kicker}
+              title={
+                <>
+                  {`${cases.title} `}
+                  <em className="text-copper-light">{cases.accent}</em>
+                </>
+              }
+            />
+            <p className="-mt-6 mb-12 max-w-3xl text-lg leading-relaxed text-white/75">{cases.lead}</p>
+            <div className="grid gap-6 lg:grid-cols-3">
+              {cases.items.map((c) => (
+                <article key={c.title} className="flex flex-col rounded-3xl border border-white/15 p-6 sm:p-7">
+                  <span className="inline-flex self-start rounded-2xl bg-copper-light p-3 text-ink">
+                    <Icon name={c.icon} />
+                  </span>
+                  <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-copper-light">{c.tag}</p>
+                  <h3 className="mt-2 font-serif text-2xl font-medium leading-tight">{c.title}</h3>
+                  <p className="mt-3 leading-relaxed text-white/75">{c.text}</p>
+                  <ul className="mt-5 grid gap-2.5">
+                    {c.points.map((pt) => (
+                      <li key={pt} className="flex gap-3 text-[0.95rem] text-white/90">
+                        <Check />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <PillarDepth id="leadership" expertise={leadership} principles={orgPrinciples} tinted />
 
         {/* How I work */}
@@ -484,42 +520,6 @@ export default function HomePage({ t }: { t: Content }) {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* AI + R&D relief */}
-        <section id="ai-rd" className="grain bg-navy text-white">
-          <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-            <div>
-              <Kicker light>{aiRd.kicker}</Kicker>
-              <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">
-                {`${aiRd.title} `}
-                <em className="text-copper-light">{aiRd.accent}</em>
-              </h2>
-              {aiRd.text.map((p) => (
-                <p key={p} className="mt-6 text-lg leading-relaxed text-white/75">
-                  {p}
-                </p>
-              ))}
-              <ul className="mt-8 space-y-3">
-                {aiRd.points.map((pt) => (
-                  <li key={pt} className="flex gap-3">
-                    <Check />
-                    <span className="text-white/90">{pt}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#contact"
-                data-topic={aiRd.ctaSubject}
-                data-umami-event="R&D review request"
-                className="mt-10 inline-flex items-center gap-2 rounded-full bg-copper-light px-6 py-3.5 font-semibold text-ink transition hover:bg-white"
-              >
-                {aiRd.cta}
-                <Icon name="arrow" className="size-4" />
-              </a>
-            </div>
-            <BrCalculator t={t.calc} />
           </div>
         </section>
 

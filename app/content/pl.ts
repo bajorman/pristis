@@ -57,9 +57,9 @@ export const pl: Content = {
 
   facts: [
     { value: "20+", label: "lat w IT i przywództwie technologicznym" },
-    { value: "300+", label: "inżynierów w zespołach, którymi kierowałem" },
+    { value: "300", label: "inżynierów w organizacji, którą kierowałem" },
     { value: "$100M+", label: "budżetów IT, którymi zarządzałem" },
-    { value: "10", label: "transformacji chmurowych (GCP, AWS)" },
+    { value: "10+", label: "transformacji chmurowych (GCP, AWS, Azure)" },
   ],
 
   industries: ["Bankowość", "Technologie lotnicze", "Energetyka", "Logistyka", "Ochrona zdrowia", "Sektor publiczny"],
@@ -169,93 +169,77 @@ export const pl: Content = {
     title: "Zacznij od jednego konkretnego kroku,",
     accent: "a potem rozwijajmy współpracę.",
     lead: "Każda forma współpracy ma określony rezultat, potrzebne dane i jasny sposób przekazania wyniku. Terminy są typowe i liczą się od chwili, gdy mamy dostęp do ludzi i danych.",
-    leadsTo: "Prowadzi do filaru",
     cta: "Zapytaj o to",
-    groups: [
+    featuredTitle: "Od tego zaczyna większość klientów",
+    moreTitle: "Pozostałe formy współpracy",
+    moreNote: "Węższe lub kolejne kroki, zwykle po jednej z trzech form powyżej.",
+    featured: [
       {
-        id: "ai",
-        pillar: "AI w praktyce",
-        icon: "spark",
-        items: [
-          {
-            id: "ai-health-check",
-            title: "Przegląd systemu AI",
-            time: "2 tygodnie",
-            text: "Dla CTO i właścicieli produktu po pilotażu. Jeden system lub proces, próbka testowa z realnych przypadków: jakość odpowiedzi, koszt zapytania, czas odpowiedzi, bezpieczeństwo i monitoring. Dostajesz listę poprawek uszeregowaną według wpływu i rekomendację kolejnego kroku.",
-            icon: "pulse",
-          },
-          {
-            id: "ai-sprint",
-            title: "AI Sprint",
-            time: "5 dni",
-            text: "Jeden proces, uzgodniona próbka danych i ograniczony prototyp z wynikiem testu, żeby decyzja „budujemy czy nie” opierała się na dowodach. Potrzebny jest sponsor, dostęp do danych, zatwierdzone środowisko i brak złożonej integracji; bez danych zaczynamy od diagnozy.",
-            icon: "bolt",
-          },
-          {
-            id: "ai-coding-pilot",
-            title: "Pilotaż asystentów AI dla programistów",
-            time: "4–6 tygodni",
-            text: "Zasady bezpieczeństwa i jakości kodu, a potem pilotaż na porównywalnej pracy: czas od zmiany do wdrożenia, poprawki po review i regresje, zmierzone względem poziomu wyjściowego. Widzisz, czy zysk jest realny.",
-            icon: "chart",
-          },
-        ] as Entry[],
+        id: "ai-health-check",
+        title: "Przegląd systemu AI",
+        time: "2 tygodnie",
+        text: "Dla CTO i właścicieli produktu po pilotażu. Jeden system lub proces, próbka testowa z realnych przypadków: jakość odpowiedzi, koszt zapytania, czas odpowiedzi, bezpieczeństwo i monitoring. Dostajesz listę poprawek uszeregowaną według wpływu i rekomendację kolejnego kroku.",
+        icon: "pulse",
       },
       {
-        id: "leadership",
-        pillar: "Przywództwo technologiczne",
+        id: "project-rescue",
+        title: "Ratowanie projektu IT",
+        time: "2 tygodnie",
+        text: "Dla prezesa, CIO lub sponsora opóźnionego albo przekraczającego budżet projektu. Niezależna diagnoza i plan naprawczy 30/60/90 dni, którego obronisz przed zarządem. Prowadzenie naprawy to osobny, kolejny etap.",
+        icon: "lifebuoy",
+      },
+      {
+        id: "fractional-cto",
+        title: "Fractional CTO",
+        time: "od 2 dni w miesiącu",
+        text: "Doświadczone przywództwo technologiczne bez zatrudniania na etat: architektura, priorytety, zespół i dostarczanie, decydowane razem z Tobą w stałym rytmie. Szerszy mandat wymaga więcej czasu w miesiącu, ustalonego na początku.",
         icon: "compass",
-        items: [
-          {
-            id: "project-rescue",
-            title: "Ratowanie projektu IT",
-            time: "2 tygodnie",
-            text: "Dla prezesa, CIO lub sponsora opóźnionego albo przekraczającego budżet projektu. Niezależna diagnoza i plan naprawczy 30/60/90 dni, którego obronisz przed zarządem. Prowadzenie naprawy to osobny, kolejny etap.",
-            icon: "lifebuoy",
-          },
-          {
-            id: "fractional-cto",
-            title: "Fractional CTO",
-            time: "od 2 dni w miesiącu",
-            text: "Doświadczone przywództwo technologiczne bez zatrudniania na etat: architektura, priorytety, zespół i dostarczanie, decydowane razem z Tobą w stałym rytmie. Szerszy mandat wymaga więcej czasu w miesiącu, ustalonego na początku.",
-            icon: "compass",
-          },
-          {
-            id: "scaled-agile",
-            title: "Scaled Agile (SAFe®)",
-            time: "pierwszy ART w 8–12 tygodni",
-            text: "Dla kilku zespołów pracujących nad jednym produktem. Po ocenie gotowości, mandatu i dostępności zespołów: strumienie wartości i uruchomienie pierwszego Agile Release Train (ART) z pierwszym PI Planning.",
-            icon: "train",
-          },
-        ] as Entry[],
       },
-    ],
-    shared: {
-      title: "Dla obu filarów",
-      items: [
-        {
-          id: "due-diligence",
-          title: "Techniczne due diligence, także AI",
-          time: "2–4 tygodnie",
-          text: "Dla funduszy VC i PE: technologia, architektura, zespół, zależność od dostawców i koszty – oraz to, czy AI w spółce to realna przewaga, czy nakładka na cudzy model. Rejestr ryzyk i podsumowanie dla komitetu inwestycyjnego; zakres zależy od dostępu do danych.",
-          icon: "search",
-        },
-        {
-          id: "cost-optimisation",
-          title: "Optymalizacja kosztów chmury i AI",
-          time: "3–6 tygodni",
-          text: "Przegląd rachunków za chmurę i modele AI, z oszczędnościami, które da się wdrożyć i zmierzyć. Jeśli wynagrodzenie zależy od oszczędności, najpierw uzgadniamy punkt wyjścia, wolumeny, rabaty, koszty zmiany, okres pomiaru i jakość.",
-          icon: "chart",
-        },
-        {
-          id: "rd-review",
-          title: "Techniczny przegląd B+R",
-          time: "1–2 tygodnie",
-          text: "Wspieram zespoły IT i R&D w odtworzeniu i udokumentowaniu przebiegu prac nad oprogramowaniem. Otrzymasz karty projektów, wykaz źródeł dowodów oraz listę luk do uzupełnienia. Materiał przekazujemy Tobie i Twojemu doradcy podatkowemu do odrębnej oceny rozliczenia.",
-          icon: "coins",
-          link: { href: "#ai-rd", label: "Jak to działa" },
-        },
-      ] as Entry[],
-    },
+    ] as Entry[],
+    more: [
+      {
+        id: "ai-sprint",
+        title: "AI Sprint",
+        time: "5 dni",
+        text: "Jeden proces, uzgodniona próbka danych i ograniczony prototyp z wynikiem testu, żeby decyzja „budujemy czy nie” opierała się na dowodach. Potrzebny jest sponsor, dostęp do danych, zatwierdzone środowisko i brak złożonej integracji; bez danych zaczynamy od diagnozy.",
+        icon: "bolt",
+      },
+      {
+        id: "ai-coding-pilot",
+        title: "Pilotaż asystentów AI dla programistów",
+        time: "4–6 tygodni",
+        text: "Zasady bezpieczeństwa i jakości kodu, a potem pilotaż na porównywalnej pracy: czas od zmiany do wdrożenia, poprawki po review i regresje, zmierzone względem poziomu wyjściowego. Widzisz, czy zysk jest realny.",
+        icon: "chart",
+      },
+      {
+        id: "scaled-agile",
+        title: "Scaled Agile (SAFe®)",
+        time: "pierwszy ART w 8–12 tygodni",
+        text: "Dla kilku zespołów pracujących nad jednym produktem. Po ocenie gotowości, mandatu i dostępności zespołów: strumienie wartości i uruchomienie pierwszego Agile Release Train (ART) z pierwszym PI Planning.",
+        icon: "train",
+      },
+      {
+        id: "due-diligence",
+        title: "Techniczne due diligence, także AI",
+        time: "2–4 tygodnie",
+        text: "Dla funduszy VC i PE: technologia, architektura, zespół, zależność od dostawców i koszty – oraz to, czy AI w spółce to realna przewaga, czy nakładka na cudzy model. Rejestr ryzyk i podsumowanie dla komitetu inwestycyjnego; zakres zależy od dostępu do danych.",
+        icon: "search",
+      },
+      {
+        id: "cost-optimisation",
+        title: "Optymalizacja kosztów chmury i AI",
+        time: "3–6 tygodni",
+        text: "Przegląd rachunków za chmurę i modele AI, z oszczędnościami, które da się wdrożyć i zmierzyć. Jeśli wynagrodzenie zależy od oszczędności, najpierw uzgadniamy punkt wyjścia, wolumeny, rabaty, koszty zmiany, okres pomiaru i jakość.",
+        icon: "chart",
+      },
+      {
+        id: "rd-review",
+        title: "Techniczny przegląd B+R",
+        time: "1–2 tygodnie",
+        text: "Wspieram zespoły IT i R&D w odtworzeniu i udokumentowaniu przebiegu prac nad oprogramowaniem. Otrzymasz karty projektów, wykaz źródeł dowodów oraz listę luk do uzupełnienia. Materiał przekazujemy Tobie i Twojemu doradcy podatkowemu, który osobno ocenia ulgę B+R.",
+        icon: "coins",
+      },
+    ] as Entry[],
   },
 
   aiExpertise: {
@@ -279,8 +263,8 @@ export const pl: Content = {
         title: "Przy budowie",
         text: "Praktyczne doświadczenie w dostarczaniu systemów AI i uczenia maszynowego – od pierwszego prototypu po produkcję.",
         points: [
-          "Rozwiązanie AI do wyważenia samolotów (weight & balance) – od koncepcji po wdrożenie",
-          "Produkty uczenia maszynowego do sprzedaży usług lotniczych, z globalnym partnerem technologicznym",
+          "Produkt uczenia maszynowego do sprzedaży usług lotniczych, zbudowany z globalnym partnerem technologicznym",
+          "W 2026 roku: aplikacja wieloagentowa LLM, produkcyjna aplikacja webowa i zaplanowany agent AI (szczegóły niżej)",
           "Praktyka z RAG, agentami i ewaluacją na współczesnych modelach bazowych",
           "Koszt, czas odpowiedzi i bezpieczeństwo wbudowane od pierwszego prototypu",
         ],
@@ -313,21 +297,47 @@ export const pl: Content = {
     ],
   },
 
-  aiRd: {
-    kicker: "AI i ulga B+R",
-    title: "Rozwój AI, który może kwalifikować się",
-    accent: "do ulgi B+R.",
-    text: [
-      "Twórcze i systematyczne prace rozwojowe nad oprogramowaniem i AI mogą spełniać definicję prac rozwojowych w rozumieniu prawa podatkowego. Każdy projekt ocenia się indywidualnie; rutynowe zmiany i utrzymanie się nie kwalifikują. Planuję takie projekty tak, żeby od pierwszego dnia prace techniczne były dokumentowane w sposób, jakiego wymaga ulga B+R.",
-      "Podział ról jest jasny. Ja opisuję problem techniczny, niepewność i przebieg prac oraz wskazuję dokumenty i luki. Licencjonowany doradca podatkowy ocenia skutki podatkowe, koszty kwalifikowane i sposób rozliczenia.",
+  cases: {
+    kicker: "Projekty AI z 2026 roku",
+    title: "Systemy AI zbudowane w 2026 roku,",
+    accent: "zmierzone, a nie pokazane na demo.",
+    lead: "Moje własne projekty: jako właściciel produktu i architekt kierowałem agentami AI do programowania. Tą samą metodą pracuję z klientami: najpierw ewaluacja, znany koszt każdego kroku, zabezpieczenia przed uruchomieniem.",
+    items: [
+      {
+        title: "Aplikacja wieloagentowa LLM",
+        tag: "Web i telefon · w użyciu",
+        text: "Panel „ekspertów” LLM z krytykiem i etapem triażu, na semantycznej bazie wiedzy z ponad 770 źródeł. Konta użytkowników, panel administratora i zasady bezpieczeństwa; korzystają z niej inne osoby beze mnie.",
+        points: [
+          "Zestaw ewaluacyjny 46 przypadków testowych, oceniany przez model-sędziego (LLM-as-a-judge) i uruchamiany jako testy regresji",
+          "Pomiar pokazał, że mniejszy model dorównuje najmocniejszemu w krokach eksperckich, więc każdy krok dostaje własny model, taniej",
+          "Runda odpowiedzi skrócona z ok. 60 do ok. 31 sekund przy tej samej trafności",
+          "Zużycie tokenów, koszt API na użytkownika i prognoza budżetu w panelu administratora",
+        ],
+        icon: "spark",
+      },
+      {
+        title: "Produkcyjna aplikacja webowa (PWA)",
+        tag: "22 wydania w 9 dni",
+        text: "Dostarczona przez pull requesty przygotowane przez agentów AI do programowania, łącznie z migracją danych z poprzedniej aplikacji.",
+        points: [
+          "TypeScript, Preact, Vite i baza danych offline w przeglądarce",
+          "Testy automatyczne i ciągła integracja przy każdej zmianie",
+          "Wdrożenie na globalnej sieci brzegowej",
+        ],
+        icon: "bolt",
+      },
+      {
+        title: "Zaplanowany agent AI do poczty i stron WWW",
+        tag: "Działa według harmonogramu",
+        text: "Czyta pocztę i strony WWW, ocenia i usuwa duplikaty, prowadzi rejestr ze stroną decyzji na telefon i przygotowuje dopasowane dokumenty (DOCX, PDF).",
+        points: [
+          "Poczta i przeglądarka podłączone przez Model Context Protocol (MCP)",
+          "Twarde zabezpieczenia: nic nie wychodzi bez zgody, brak dostępu do haseł, zatrzymanie przy CAPTCHA",
+          "Decyduje człowiek; agent przygotowuje",
+        ],
+        icon: "pulse",
+      },
     ],
-    points: [
-      "Kwalifikowane koszty osobowe prac B+R mogą być odliczone w 200%, pozostałe kwalifikowane koszty w 100% (stawki standardowe)",
-      "Można przejrzeć wcześniejsze lata podatkowe, które nie uległy przedawnieniu – każdy oceniany osobno",
-      "Dokumentacja prowadzona na bieżąco, a nie odtwarzana po fakcie",
-    ],
-    cta: "Poproś o techniczny przegląd B+R",
-    ctaSubject: "Techniczny przegląd B+R",
   },
 
   steps: {
@@ -375,9 +385,9 @@ export const pl: Content = {
     items: [
       {
         title: "Organizacja i ludzie",
-        text: "Budowa i prowadzenie organizacji inżynierskich – od kilku zespołów po ponad 300 inżynierów w kilku krajach.",
+        text: "Budowa i prowadzenie organizacji inżynierskich – od kilku zespołów po ok. 300 inżynierów w kilku krajach.",
         points: [
-          "Organizacja inżynierska rozbudowana z 20 do ponad 150 osób w 3 lata",
+          "Dział IT zbudowany od etapu startupu do ok. 100 osób w 2 lata, z produktem wdrożonym w 8 krajach",
           "Struktura zespołów i architektura kształtowane razem",
           "Liderzy rozwijani wewnątrz, z jasnymi poziomami decyzji",
           "Szczera informacja zwrotna na co dzień, nie raz w roku",
@@ -459,8 +469,8 @@ export const pl: Content = {
     name: "Paweł Bajorek",
     role: "Założyciel, Pristis Management",
     text: [
-      "Od ponad 20 lat buduję oprogramowanie i zespoły, które je tworzą. Zaczynałem jako programista i architekt w dużym software house, potem prowadziłem programy w dwóch globalnych bankach i w globalnej firmie technologicznej dla lotnictwa. Jako Software Engineering Director w globalnej firmie technologicznej z branży energetycznej kierowałem organizacją liczącą ponad 300 inżynierów.",
-      "Wykształcenie matematyczne pozwala mi rozumieć AI od środka – jak uczą się sieci neuronowe, dlaczego się mylą i gdzie są ich granice. Łączę to z praktyczną wiedzą o budowie systemów produkcyjnych na modelach bazowych: wyszukiwanie w wiedzy firmy, agenci, ewaluacja, dostrajanie oraz kontrola kosztów i czasu odpowiedzi. W technologiach lotniczych pracowałem z globalnym partnerem technologicznym nad produktami opartymi na uczeniu maszynowym i kierowałem stworzeniem rozwiązania AI do wyważania samolotów.",
+      "Od ponad 20 lat buduję oprogramowanie i zespoły, które je tworzą. Zaczynałem jako programista i architekt w dużym software house, potem prowadziłem programy w bankowości i w globalnej firmie technologicznej dla lotnictwa. Jako Software Engineering Director w globalnej firmie technologicznej z branży energetycznej kierowałem organizacją liczącą ok. 300 inżynierów.",
+      "Wykształcenie matematyczne pozwala mi rozumieć AI od środka – jak uczą się sieci neuronowe, dlaczego się mylą i gdzie są ich granice. Łączę to z praktyczną wiedzą o budowie systemów produkcyjnych na modelach bazowych: wyszukiwanie w wiedzy firmy, agenci, ewaluacja, dostrajanie oraz kontrola kosztów i czasu odpowiedzi. W technologiach lotniczych pracowałem z globalnym partnerem technologicznym nad produktem opartym na uczeniu maszynowym do sprzedaży usług lotniczych. Dziś buduję własne systemy AI jako właściciel produktu i architekt, kierując agentami AI do programowania – z ewaluacją, kontrolą kosztów i zabezpieczeniami od pierwszego dnia.",
       "Moje podejście do przywództwa jest proste. Właściwi ludzie na właściwych miejscach, szczerość wobec nich i strategia na tyle jasna, żeby każdy mógł według niej działać. Potem zarządzanie systemem, a nie ludźmi: realna odpowiedzialność zespołów z jasnymi granicami decyzji i organizacja zaprojektowana tak, żeby praca płynęła szybko – ze strukturą zespołów i architekturą kształtowanymi razem i bez zespołów obciążonych ponad miarę.",
       "Zarządzanie projektami to jedna z moich mocnych stron: mam certyfikaty PRINCE2 i Scrum, w 2011 roku zdobyłem PMP®, a Scaled Agile wdrażałem w kilku organizacjach. Nie bronię jednej metody – wybieram i dopasowuję tę, która pasuje do firmy.",
       "Jestem matematykiem (AGH) i mam MBA. Z każdym klientem pracuję osobiście – bez przekazywania projektu juniorom i bez prezentacji, które niczego nie zmieniają.",
@@ -470,10 +480,9 @@ export const pl: Content = {
       "MBA — Uniwersytet WSB",
       "Magister matematyki stosowanej — AGH",
       "PMP® — Project Management Institute (zdobyty w 2011)",
-      "PRINCE2® Practitioner",
+      "PRINCE2® Practitioner (2009)",
       "Professional Scrum Master I",
       "ITIL® Foundation",
-      "ESG: analiza podwójnej istotności (ESRS)",
     ],
     nameNote:
       "Skąd nazwa? Po łacinie pristis oznaczała szybki okręt wojenny. Tak nazywał się też jeden ze statków Eneasza w „Eneidzie” Wergiliusza. Tak widzę swoją rolę: pomóc Ci wyznaczyć kurs i sprawnie poprowadzić zmianę do celu.",
@@ -521,36 +530,6 @@ export const pl: Content = {
     topic: "Temat:",
     hint: "Przycisk otwiera Twój program pocztowy. Jeśli nic się nie dzieje, skopiuj adres powyżej.",
     privacy: "Jak przetwarzam Twoje dane",
-  },
-
-  calc: {
-    numberLocale: "pl-PL",
-    title: "Symulacja ulgi B+R",
-    intro: "Przykładowy efekt podatkowy ulgi B+R za jeden rok podatkowy.",
-    staffLabel: "Kwalifikowane koszty osobowe prac B+R (jeden rok, pełne złote, np. 500 000)",
-    staffHint:
-      "Wynagrodzenia pracowników oraz wynagrodzenia z umów zlecenia i o dzieło, wraz ze składkami finansowanymi przez płatnika – w proporcji do czasu poświęconego na B+R. Odliczane w 200%.",
-    otherLabel: "Pozostałe kwalifikowane koszty (jeden rok, pełne złote, np. 100 000)",
-    otherHint:
-      "Np. materiały, specjalistyczny sprzęt, odpisy amortyzacyjne, patenty oraz ekspertyzy i usługi kupione od jednostek naukowych, takich jak uczelnie czy instytuty badawcze. Odliczane w 100%.",
-    regime: "Forma opodatkowania",
-    rates: { cit19: "CIT 19%", cit9: "CIT 9%", pit19: "PIT liniowy 19%" },
-    cit9Note:
-      "CIT 9% dotyczy małych podatników (przychody ze sprzedaży do 2 mln euro w poprzednim roku) i spółek w pierwszym roku działalności, i tylko dopóki przychody w bieżącym roku podatkowym nie przekroczą równowartości 2 mln euro. Obejmuje dochody inne niż z zysków kapitałowych, przy spełnieniu dalszych warunków ustawowych.",
-    effect: "Szacowane zmniejszenie podatku przy pełnym odliczeniu i odpowiednim dochodzie",
-    costs: "Wpisane koszty kwalifikowane:",
-    deduction: "Dodatkowe odliczenie od podstawy opodatkowania:",
-    invalid: "Popraw zaznaczoną kwotę, aby zobaczyć wynik.",
-    cit9Link: "Informacje o CIT na podatki.gov.pl",
-    disclaimer:
-      "Symulacja za jeden rok podatkowy dla typowego podatnika bez statusu centrum badawczo-rozwojowego (CBR); nie jest to porada podatkowa. Zakłada, że koszty są kwalifikowane i że dochód wystarcza na całe odliczenie – w CIT dochód ze źródeł innych niż zyski kapitałowe, w PIT dochód z działalności gospodarczej. Niewykorzystaną część można odliczyć w kolejnych sześciu latach podatkowych. To, czy prace i koszty się kwalifikują, zależy od charakteru prac, ich dokumentacji i sytuacji podatnika, i ocenia to licencjonowany doradca podatkowy. Skala podatkowa PIT nie jest uwzględniona.",
-    errors: {
-      empty: "Wpisz kwotę (0, jeśli brak).",
-      negative: "Kwota nie może być ujemna.",
-      mixed: "Używaj jednego separatora tysięcy w całej kwocie, np. 1 234 567 lub 1.234.567 (pełne złote, bez groszy).",
-      format: "Podaj kwotę w pełnych złotych, np. 500 000.",
-      max: "Kwoty powyżej 1 mld zł nie są obsługiwane.",
-    },
   },
 
   ui: {

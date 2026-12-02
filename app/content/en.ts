@@ -1,6 +1,7 @@
 // English copy (default language, served at /). The Polish version in pl.ts
 // has the same shape, enforced by the Content type. No prices on the site:
-// formats give typical durations only.
+// formats give typical durations only. Career facts follow the master CV
+// (C:\HAI\PristisManagement\Pawel_Bajorek_Master_CV.txt).
 import type { Locale } from "../site";
 
 export type Service = { title: string; text: string; format: string };
@@ -84,9 +85,9 @@ export const en = {
 
   facts: [
     { value: "20+", label: "years in IT and technology leadership" },
-    { value: "300+", label: "engineers in the teams I have led" },
+    { value: "300", label: "engineers in the organisation I led" },
     { value: "$100M+", label: "IT budgets managed" },
-    { value: "10", label: "cloud transformation initiatives (GCP, AWS)" },
+    { value: "10+", label: "cloud transformation initiatives (GCP, AWS, Azure)" },
   ],
 
   // Industries rather than company names: naming former employers and clients
@@ -194,100 +195,84 @@ export const en = {
     ] as Pillar[],
   },
 
-  // Engagements: concrete ways to start, grouped by the pillar they lead into.
+  // Engagements: the three main ways to start first, the others folded below.
+  // Entry ids match the hero offers (anchors, analytics).
   entries: {
     kicker: "Engagements",
     title: "Start with one concrete step,",
     accent: "grow into a partnership.",
     lead: "Each engagement has a defined result, the data it needs and a clear handover. Timeframes are typical and run from the moment we have access to the people and the data.",
-    leadsTo: "Leads into",
     cta: "Ask about this",
-    groups: [
+    featuredTitle: "Most clients start here",
+    moreTitle: "Other engagements",
+    moreNote: "Narrower or follow-on steps, usually after one of the three above.",
+    featured: [
       {
-        id: "ai",
-        pillar: "AI in practice",
-        icon: "spark",
-        items: [
-          {
-            id: "ai-health-check",
-            title: "AI system review",
-            time: "2 weeks",
-            text: "For CTOs and product owners after a pilot. One system or process, a test sample of real cases: answer quality, cost per request, latency, security and monitoring. You get a list of fixes ranked by impact and a recommendation for the next step.",
-            icon: "pulse",
-          },
-          {
-            id: "ai-sprint",
-            title: "AI Sprint",
-            time: "5 days",
-            text: "One process, an agreed data sample and a limited prototype with a test result, so the build-or-not decision rests on evidence. It needs a sponsor, access to data, an approved environment and no complex integration; without data, we start with a diagnosis.",
-            icon: "bolt",
-          },
-          {
-            id: "ai-coding-pilot",
-            title: "AI coding assistants pilot",
-            time: "4–6 weeks",
-            text: "Security and code-quality rules, then a pilot on comparable work: lead time for changes, rework after review and regressions, measured against a baseline. You see whether the gain is real.",
-            icon: "chart",
-          },
-        ] as Entry[],
+        id: "ai-health-check",
+        title: "AI system review",
+        time: "2 weeks",
+        text: "For CTOs and product owners after a pilot. One system or process, a test sample of real cases: answer quality, cost per request, latency, security and monitoring. You get a list of fixes ranked by impact and a recommendation for the next step.",
+        icon: "pulse",
       },
       {
-        id: "leadership",
-        pillar: "Technology leadership",
+        id: "project-rescue",
+        title: "IT project rescue",
+        time: "2 weeks",
+        text: "For the CEO, CIO or sponsor of a late or over-budget project. An independent diagnosis and a 30/60/90-day recovery plan you can defend in front of the board. Leading the recovery is a separate next stage.",
+        icon: "lifebuoy",
+      },
+      {
+        id: "fractional-cto",
+        title: "Fractional CTO",
+        time: "from 2 days a month",
+        text: "Senior technology leadership without a full-time hire: architecture, priorities, the team and delivery, decided together with you in a fixed rhythm. A broader mandate needs more time each month, agreed up front.",
         icon: "compass",
-        items: [
-          {
-            id: "project-rescue",
-            title: "IT project rescue",
-            time: "2 weeks",
-            text: "For the CEO, CIO or sponsor of a late or over-budget project. An independent diagnosis and a 30/60/90-day recovery plan you can defend in front of the board. Leading the recovery is a separate next stage.",
-            icon: "lifebuoy",
-          },
-          {
-            id: "fractional-cto",
-            title: "Fractional CTO",
-            time: "from 2 days a month",
-            text: "Senior technology leadership without a full-time hire: architecture, priorities, the team and delivery, decided together with you in a fixed rhythm. A broader mandate needs more time each month, agreed up front.",
-            icon: "compass",
-          },
-          {
-            id: "scaled-agile",
-            title: "Scaled Agile (SAFe®)",
-            time: "first ART in 8–12 weeks",
-            text: "For several teams working on one product. After assessing readiness, the mandate and team availability: value streams and the launch of the first Agile Release Train (ART) with its first PI Planning.",
-            icon: "train",
-          },
-        ] as Entry[],
       },
-    ],
-    // Engagements that serve both pillars.
-    shared: {
-      title: "For both pillars",
-      items: [
-        {
-          id: "due-diligence",
-          title: "Technical due diligence, including AI",
-          time: "2–4 weeks",
-          text: "For VC and PE funds: technology, architecture, team, vendor dependence and costs — and whether the company's AI is a real advantage or a wrapper around someone else's model. A risk register and a summary for the investment committee; the scope depends on access to data.",
-          icon: "search",
-        },
-        {
-          id: "cost-optimisation",
-          title: "Cloud and AI cost optimisation",
-          time: "3–6 weeks",
-          text: "A review of your cloud and AI model bills, with savings you can implement and measure. If the fee is linked to savings, we first agree the baseline, volumes, discounts, cost of change, measurement period and quality.",
-          icon: "chart",
-        },
-        {
-          id: "rd-review",
-          title: "Technical R&D review (Poland)",
-          time: "1–2 weeks",
-          text: "For companies taxed in Poland: I help IT and R&D teams reconstruct and document how the work on software was done — project cards, a list of evidence sources and the gaps to fill. The material goes to you and your tax adviser for a separate assessment.",
-          icon: "coins",
-          link: { href: "#ai-rd", label: "How it works" },
-        },
-      ] as Entry[],
-    },
+    ] as Entry[],
+    more: [
+      {
+        id: "ai-sprint",
+        title: "AI Sprint",
+        time: "5 days",
+        text: "One process, an agreed data sample and a limited prototype with a test result, so the build-or-not decision rests on evidence. It needs a sponsor, access to data, an approved environment and no complex integration; without data, we start with a diagnosis.",
+        icon: "bolt",
+      },
+      {
+        id: "ai-coding-pilot",
+        title: "AI coding assistants pilot",
+        time: "4–6 weeks",
+        text: "Security and code-quality rules, then a pilot on comparable work: lead time for changes, rework after review and regressions, measured against a baseline. You see whether the gain is real.",
+        icon: "chart",
+      },
+      {
+        id: "scaled-agile",
+        title: "Scaled Agile (SAFe®)",
+        time: "first ART in 8–12 weeks",
+        text: "For several teams working on one product. After assessing readiness, the mandate and team availability: value streams and the launch of the first Agile Release Train (ART) with its first PI Planning.",
+        icon: "train",
+      },
+      {
+        id: "due-diligence",
+        title: "Technical due diligence, including AI",
+        time: "2–4 weeks",
+        text: "For VC and PE funds: technology, architecture, team, vendor dependence and costs — and whether the company's AI is a real advantage or a wrapper around someone else's model. A risk register and a summary for the investment committee; the scope depends on access to data.",
+        icon: "search",
+      },
+      {
+        id: "cost-optimisation",
+        title: "Cloud and AI cost optimisation",
+        time: "3–6 weeks",
+        text: "A review of your cloud and AI model bills, with savings you can implement and measure. If the fee is linked to savings, we first agree the baseline, volumes, discounts, cost of change, measurement period and quality.",
+        icon: "chart",
+      },
+      {
+        id: "rd-review",
+        title: "Technical R&D review (Poland)",
+        time: "1–2 weeks",
+        text: "For companies taxed in Poland: I help IT and R&D teams reconstruct and document how the work on software was done — project cards, a list of evidence sources and the gaps to fill. The material goes to you and your tax adviser, who assesses the R&D tax relief (ulga B+R) separately.",
+        icon: "coins",
+      },
+    ] as Entry[],
   },
 
   // What stands behind each pillar: the experience (two cards) and the
@@ -313,8 +298,8 @@ export const en = {
         title: "In the build",
         text: "Hands-on experience of delivering AI and machine-learning systems — from the first prototype to production.",
         points: [
-          "An AI-based solution for aircraft weight and balance, from concept to delivery",
-          "Machine-learning products for airline retailing, with a global technology partner",
+          "A machine-learning product for airline retailing, built with a global technology partner",
+          "In 2026: a multi-agent LLM application, a production web app and a scheduled AI agent (see below)",
           "Hands-on with RAG, agents and evaluation on today's foundation models",
           "Cost, latency and security built in from the first prototype",
         ],
@@ -347,21 +332,49 @@ export const en = {
     ],
   },
 
-  aiRd: {
-    kicker: "AI and R&D tax relief in Poland",
-    title: "AI development that may qualify",
-    accent: "for R&D tax relief.",
-    text: [
-      "For companies taxed in Poland, creative and systematic development work on software and AI may meet the definition of development work under Polish tax law. Each project is assessed individually; routine changes and maintenance do not qualify. I plan such projects so that, from day one, the technical work is documented in the way an R&D tax relief (ulga B+R) claim requires.",
-      "The split of roles is clear. I describe the technical problem, the uncertainty and how the work progressed, and identify the documents and the gaps. A licensed Polish tax adviser assesses the tax effects, the qualifying costs and how to claim the relief.",
+  // Own AI projects from 2026 (master CV, section 4.11): proof for pillar 01.
+  // Described technically, without project names or private details.
+  cases: {
+    kicker: "Recent AI work",
+    title: "AI systems built in 2026,",
+    accent: "measured, not demoed.",
+    lead: "My own projects, built as product owner and architect by directing AI coding agents. The same method I bring to clients: evaluation first, the cost of each step known, guardrails before launch.",
+    items: [
+      {
+        title: "Multi-agent LLM application",
+        tag: "Web and mobile · in use",
+        text: "A panel of LLM “experts” with a critic and a triage step, over a semantic knowledge base of 770+ sources. Per-user accounts, an admin panel and safety rules; used by other people without my involvement.",
+        points: [
+          "An evaluation suite of 46 test cases, scored by an LLM judge and run as regression tests",
+          "Measured that a smaller model matched the top model on the expert steps, so each step gets its own model at lower cost",
+          "A response round cut from about 60 to about 31 seconds at the same accuracy",
+          "Token usage, API cost per user and a budget forecast in the admin panel",
+        ],
+        icon: "spark",
+      },
+      {
+        title: "Production web app (PWA)",
+        tag: "22 releases in 9 days",
+        text: "Delivered through pull requests prepared by AI coding agents, including the migration of data from an existing app.",
+        points: [
+          "TypeScript, Preact, Vite and an offline database in the browser",
+          "Automated tests and continuous integration on every change",
+          "Deployed to a global edge network",
+        ],
+        icon: "bolt",
+      },
+      {
+        title: "Scheduled AI agent for e-mail and the web",
+        tag: "Runs on a schedule",
+        text: "Reads incoming e-mail and web pages, scores and de-duplicates the items, keeps a register with a mobile decision page and drafts tailored documents (DOCX, PDF).",
+        points: [
+          "E-mail and browser connected through the Model Context Protocol (MCP)",
+          "Hard guardrails: nothing is sent without approval, no access to passwords, stops on a CAPTCHA",
+          "A person decides; the agent prepares",
+        ],
+        icon: "pulse",
+      },
     ],
-    points: [
-      "Qualifying R&D staff costs may be deducted at 200%, other qualifying costs at 100% (standard rates)",
-      "Past tax years that are not yet time-barred can be reviewed, each assessed separately",
-      "Documentation kept as the work happens, not after the fact",
-    ],
-    cta: "Request a technical R&D review",
-    ctaSubject: "Technical R&D review",
   },
 
   steps: {
@@ -409,9 +422,9 @@ export const en = {
     items: [
       {
         title: "Organisation and people",
-        text: "Building and leading engineering organisations — from a few teams to more than 300 engineers in several countries.",
+        text: "Building and leading engineering organisations — from a few teams to about 300 engineers in several countries.",
         points: [
-          "An engineering organisation grown from 20 to 150+ engineers in 3 years",
+          "An IT organisation built from an early-stage start-up to about 100 people in 2 years, with its product rolled out in 8 countries",
           "Team structure and architecture shaped together",
           "Leaders developed from within, with clear decision levels",
           "Candid feedback as everyday practice, not an annual event",
@@ -493,8 +506,8 @@ export const en = {
     name: "Paweł Bajorek",
     role: "Founder, Pristis Management",
     text: [
-      "For more than 20 years I have been building software and the teams that create it. I started as a software engineer and architect at a large software house, then led programmes at two global banks and at a global airline technology company. As Software Engineering Director at a global energy technology company, I led an organisation of more than 300 engineers.",
-      "My background in applied mathematics lets me understand AI from the inside — how neural networks learn, why they fail, and where their limits are. I combine that with hands-on knowledge of building production systems on foundation models: retrieval over company knowledge, agents, evaluation, fine-tuning, and keeping cost and latency under control. In airline technology, I worked with a global technology partner on machine-learning products, and I led the creation of an AI-based solution for aircraft weight and balance.",
+      "For more than 20 years I have been building software and the teams that create it. I started as a software engineer and architect at a large software house, then led programmes in banking and at a global airline technology company. As Software Engineering Director at a global energy technology company, I led an organisation of about 300 engineers.",
+      "My background in applied mathematics lets me understand AI from the inside — how neural networks learn, why they fail, and where their limits are. I combine that with hands-on knowledge of building production systems on foundation models: retrieval over company knowledge, agents, evaluation, fine-tuning, and keeping cost and latency under control. In airline technology, I worked with a global technology partner on a machine-learning product for airline retailing. Today I build my own AI systems as product owner and architect, directing AI coding agents — with evaluation, cost control and guardrails from the first day.",
       "My approach to leadership is simple. Get the right people in the right roles, be candid with them, and keep strategy clear enough that everyone can act on it. Then manage the system, not the people: give teams real ownership with clear limits on decisions, and design the organisation so that work flows fast — with team structure and architecture shaped together, and no team carrying more than it can handle.",
       "Project management is one of my core strengths: I am certified in PRINCE2 and Scrum, earned the PMP® in 2011, and I have rolled out Scaled Agile in several organisations. I don't defend any single method — I pick and tailor the one that fits the company.",
       "I am a mathematician (AGH University) and hold an MBA. I work personally with every client — no handing the project over to juniors, and no slide decks that change nothing.",
@@ -504,10 +517,9 @@ export const en = {
       "MBA — WSB University",
       "MSc Applied Mathematics — AGH University",
       "PMP® — Project Management Institute (earned 2011)",
-      "PRINCE2® Practitioner",
+      "PRINCE2® Practitioner (2009)",
       "Professional Scrum Master I",
       "ITIL® Foundation",
-      "ESG: double materiality assessment (ESRS)",
     ],
     nameNote:
       "Why the name? In Latin, pristis was the name for a fast-sailing warship. It was also the name of one of Aeneas's ships in Virgil's Aeneid. That is how I see my role: helping you set the course and steer the change swiftly to its destination.",
@@ -555,37 +567,6 @@ export const en = {
     topic: "Topic:",
     hint: "The button opens your e-mail program. If nothing happens, copy the address above.",
     privacy: "How I handle your data",
-  },
-
-  // Strings of the R&D relief simulation (BrCalculator).
-  calc: {
-    numberLocale: "en-GB",
-    title: "R&D relief simulation",
-    intro: "An illustration of the possible tax effect for one tax year under the Polish R&D tax relief.",
-    staffLabel: "Qualifying staff costs of R&D work (one year, whole PLN, e.g. 500 000)",
-    staffHint:
-      "Employees' salaries and pay under contracts of mandate or for specific work (umowa zlecenie, umowa o dzieło), with the social contributions paid by the payer — in proportion to time spent on R&D. Deducted at 200%.",
-    otherLabel: "Other qualifying costs (one year, whole PLN, e.g. 100 000)",
-    otherHint:
-      "E.g. materials, specialist equipment, depreciation, patents, and expert opinions or services bought from scientific institutions such as universities or research institutes. Deducted at 100%.",
-    regime: "Tax regime",
-    rates: { cit19: "CIT 19%", cit9: "CIT 9%", pit19: "PIT flat 19%" },
-    cit9Note:
-      "CIT 9% applies to small taxpayers (sales revenue up to EUR 2 million in the previous year) and to companies in their first tax year, and only while revenue in the current tax year does not exceed the PLN equivalent of EUR 2 million. It covers income other than capital gains, subject to further statutory conditions.",
-    effect: "Estimated tax reduction, with the full deduction and enough income",
-    costs: "Qualifying costs entered:",
-    deduction: "Additional deduction from the tax base:",
-    invalid: "Correct the highlighted amount to see the result.",
-    cit9Link: "CIT information on podatki.gov.pl",
-    disclaimer:
-      "A simulation for one tax year for a standard taxpayer without research and development centre (CBR) status, not tax advice. It assumes the costs qualify and that there is enough income to absorb the whole deduction — for CIT, income from sources other than capital gains; for PIT, income from business activity. An unused part can be carried forward to the next six tax years. Whether the work and costs qualify depends on the nature of the work, its documentation and the taxpayer's situation, and is assessed by a licensed tax adviser. Progressive PIT is not modelled.",
-    errors: {
-      empty: "Enter an amount (0 if none).",
-      negative: "The amount cannot be negative.",
-      mixed: "Use one thousands separator throughout, e.g. 1 234 567 or 1,234,567 (whole PLN, no decimals).",
-      format: "Enter the amount in whole PLN, e.g. 500 000.",
-      max: "Amounts above PLN 1 billion are not supported.",
-    },
   },
 
   ui: {

@@ -17,16 +17,16 @@ npm run lint
 
 ## Structure
 
-- `app/site.ts` – all copy: contact e-mail, LinkedIn link, menu, and the text
-  of every section (hero, problems, service pillars, AI + R&D relief, packages,
-  results, steps, about, FAQ, contact)
-- `app/page.tsx` – the page layout, section by section; menu entries jump to
-  the sections' `id`s
+- `app/site.ts` – contact e-mail, LinkedIn link, analytics and paths
+- `app/content/en.ts` and `app/content/pl.ts` – the text of every section
+  (hero, problems, service pillars, engagements, AI experience, own AI
+  projects, leadership, steps, about, FAQ, contact) in English and Polish;
+  career facts follow the master CV
+- `app/components/HomePage.tsx` – the page layout, section by section; menu
+  entries jump to the sections' `id`s. The engagements section shows the
+  three main offers and folds the others under "Other engagements"
 - `app/components/SiteHeader.tsx` – sticky top bar; the mobile menu is an
   overlay that closes after a link is chosen or on Escape
-- `app/components/BrCalculator.tsx` – estimate of the R&D relief (ulga B+R)
-  tax saving: staff costs at 200%, other qualifying costs at 100%, times the
-  chosen tax rate
 - `app/components/Logo.tsx` – ship mark (Latin *pristis*: a fast-sailing
   warship; sleek hull with a ram, forward-leaning sail, wake) and wordmark;
   the same mark
