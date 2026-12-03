@@ -39,117 +39,60 @@ function Check() {
 
 type Entry = Content["entries"]["featured"][number];
 
-// One engagement card in the "Engagements" (#start) section.
+// A main engagement in the Services section, opened by the client's question.
 function EntryCard({ e, cta }: { e: Entry; cta: string }) {
   return (
     <div
       id={entryAnchor(e.id)}
-      className="flex gap-4 rounded-3xl bg-paper p-5 ring-copper ring-offset-4 ring-offset-stone target:ring-2 sm:p-6"
+      className="flex flex-col rounded-3xl bg-paper p-6 ring-copper ring-offset-4 ring-offset-stone target:ring-2 sm:p-7"
     >
-      <span className="mt-0.5 shrink-0 text-copper">
-        <Icon name={e.icon} className="size-6" />
-      </span>
-      <div className="flex-1">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="font-serif text-xl font-medium">{e.title}</h3>
-          <span className="text-xs font-bold uppercase tracking-[0.14em] text-copper">{e.time}</span>
-        </div>
-        <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{e.text}</p>
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-          <a
-            href="#contact"
-            data-topic={e.title}
-            data-umami-event="Package enquiry"
-            data-umami-event-package={e.id}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-copper"
-          >
-            {cta} <Icon name="arrow" className="size-4" />
-          </a>
-          {e.link && (
-            <a href={e.link.href} className="text-sm font-semibold text-copper hover:text-ink">
-              {e.link.label}
-            </a>
-          )}
-        </div>
+      {e.q && <p className="font-serif text-lg italic leading-snug text-copper">{e.q}</p>}
+      <div className="mt-5 flex items-center gap-3">
+        <span className="shrink-0 text-copper">
+          <Icon name={e.icon} className="size-6" />
+        </span>
+        <h3 className="font-serif text-2xl font-medium">{e.title}</h3>
       </div>
+      <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-muted">{e.time}</p>
+      <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted">{e.text}</p>
+      <a
+        href="#contact"
+        data-topic={e.title}
+        data-umami-event="Package enquiry"
+        data-umami-event-package={e.id}
+        className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-copper"
+      >
+        {cta} <Icon name="arrow" className="size-4" />
+      </a>
     </div>
   );
 }
 
-// "Behind pillar 0X": the experience behind a pillar (two navy cards) and the
-// principles that guide the work. Used for #ai and #leadership.
-function PillarDepth({
-  id,
-  expertise,
-  principles,
-  tinted = false,
-}: {
-  id: string;
-  expertise: Content["aiExpertise"];
-  principles: Content["aiPrinciples"];
-  tinted?: boolean;
-}) {
+// One of the other services, as a compact row under "All services".
+function ServiceRow({ e, cta }: { e: Entry; cta: string }) {
   return (
-    <section id={id} className={tinted ? "bg-stone/60" : undefined}>
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-        <SectionTitle
-          kicker={expertise.kicker}
-          title={
-            <>
-              {`${expertise.title} `}
-              <em className="text-copper">{expertise.accent}</em>
-            </>
-          }
-        />
-        <p className="-mt-6 mb-12 max-w-3xl text-lg leading-relaxed text-muted">{expertise.lead}</p>
-        <div className="grid gap-6 lg:grid-cols-2">
-          {expertise.items.map((e) => (
-            <article key={e.title} className="grain flex flex-col rounded-[2rem] bg-navy p-7 text-white sm:p-9">
-              <span className="inline-flex self-start rounded-2xl bg-copper-light p-3 text-ink">
-                <Icon name={e.icon} />
-              </span>
-              <h3 className="mt-6 font-serif text-3xl font-medium leading-tight">{e.title}</h3>
-              <p className="mt-4 text-lg leading-relaxed text-white/80">{e.text}</p>
-              <ul className="mt-6 grid gap-2.5">
-                {e.points.map((pt) => (
-                  <li key={pt} className="flex gap-3 text-[0.95rem] text-white/90">
-                    <Check />
-                    {pt}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        <div className="mb-8 mt-20">
-          <Kicker>{principles.kicker}</Kicker>
-          <h3 className="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-            {`${principles.title} `}
-            <em className="text-copper">{principles.accent}</em>
-          </h3>
-        </div>
-        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {principles.items.map((p, i) => (
-            <li
-              key={p.title}
-              className={`flex flex-col rounded-3xl border border-line p-6 ${tinted ? "bg-paper" : "bg-white/50"}`}
-            >
-              <span className="font-serif text-lg text-copper">0{i + 1}</span>
-              <h4 className="mt-3 font-serif text-xl font-medium leading-snug">{p.title}</h4>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{p.text}</p>
-            </li>
-          ))}
-        </ol>
+    <li id={entryAnchor(e.id)} className="py-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h4 className="font-serif text-lg font-medium">{e.title}</h4>
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-copper">{e.time}</span>
       </div>
-    </section>
+      <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{e.text}</p>
+      <a
+        href="#contact"
+        data-topic={e.title}
+        data-umami-event="Package enquiry"
+        data-umami-event-package={e.id}
+        className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-copper"
+      >
+        {cta} <Icon name="arrow" className="size-4" />
+      </a>
+    </li>
   );
 }
 
 // The home page, rendered once per language from that language's copy.
 export default function HomePage({ t }: { t: Content }) {
-  const { hero, facts, industries, problems, pillars, entries, aiExpertise, aiPrinciples, cases } = t;
-  const { leadership, orgPrinciples, steps, models, about, bookshelf, faq, contact, ui } = t;
+  const { hero, facts, industries, entries, cases, approach, steps, about, faq, contact, ui } = t;
   const other = t.locale === "en" ? "pl" : "en";
 
   return (
@@ -268,81 +211,9 @@ export default function HomePage({ t }: { t: Content }) {
           </div>
         </section>
 
-        {/* Problems */}
-        <section className="bg-stone/60">
+        {/* Services: three main engagements, every other service folded below */}
+        <section id="services" className="bg-stone/60">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-            <SectionTitle kicker={problems.kicker} title={problems.title} />
-            <div className="grid gap-6 md:grid-cols-2">
-              {problems.items.map((p) => (
-                <figure key={p.q} className="flex flex-col rounded-3xl bg-paper p-7">
-                  <blockquote className="font-serif text-xl leading-snug text-ink">{p.q}</blockquote>
-                  <figcaption className="mt-4 text-muted">{p.a}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* The two pillars */}
-        <section id="services" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <SectionTitle
-            kicker={pillars.kicker}
-            title={
-              <>
-                {`${pillars.title} `}
-                <em className="text-copper">{pillars.accent}</em>
-              </>
-            }
-          />
-          <p className="-mt-6 mb-12 max-w-3xl text-lg leading-relaxed text-muted">{pillars.lead}</p>
-          <div className="grid gap-6 lg:grid-cols-2">
-            {pillars.items.map((p) => (
-              <article key={p.id} id={p.id} className="grain flex flex-col rounded-[2rem] bg-navy p-7 text-white sm:p-10">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex rounded-2xl bg-copper-light p-3 text-ink">
-                    <Icon name={p.icon} />
-                  </span>
-                  <span className="font-serif text-lg text-white/50">{p.number}</span>
-                </div>
-                <h3 className="mt-6 font-serif text-3xl font-medium leading-tight sm:text-4xl">{p.title}</h3>
-                <p className="mt-3 font-serif text-lg italic text-copper-light">{p.tagline}</p>
-                <p className="mt-5 leading-relaxed text-white/75">{p.lead}</p>
-                <ul className="mt-8 flex-1 divide-y divide-white/10 border-y border-white/10">
-                  {p.services.map((s) => (
-                    <li key={s.title} className="py-4">
-                      <div className="flex gap-3">
-                        <Check />
-                        <div>
-                          <h4 className="font-semibold text-white">{s.title}</h4>
-                          <p className="mt-1 text-[0.95rem] leading-relaxed text-white/70">{s.text}</p>
-                          <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-copper-light">
-                            {s.format}
-                          </p>
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 text-sm italic leading-relaxed text-white/60">{p.note}</p>
-                <div className="mt-6 border-t border-white/10 pt-6">
-                  <a
-                    href="#contact"
-                    data-topic={p.title}
-                    data-umami-event="Service enquiry"
-                    data-umami-event-service={p.id}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-copper-light"
-                  >
-                    {pillars.cta} <Icon name="arrow" className="size-4" />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Engagements: the three main ways to start, the others folded below */}
-        <section id="start" className="bg-stone/60">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
             <SectionTitle
               kicker={entries.kicker}
               title={
@@ -352,20 +223,17 @@ export default function HomePage({ t }: { t: Content }) {
                 </>
               }
             />
-            <p className="-mt-6 mb-12 max-w-3xl text-lg leading-relaxed text-muted">{entries.lead}</p>
-            <p className="mb-5 border-b-2 border-ink pb-4 font-serif text-xl font-medium text-ink">
-              {entries.featuredTitle}
-            </p>
+            <p className="-mt-6 mb-10 max-w-3xl text-lg leading-relaxed text-muted">{entries.lead}</p>
             <div className="grid gap-4 lg:grid-cols-3">
               {entries.featured.map((e) => (
                 <EntryCard key={e.id} e={e} cta={entries.cta} />
               ))}
             </div>
-            <details className="group mt-12">
+            <details className="group mt-10">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 border-b-2 border-ink pb-4 [&::-webkit-details-marker]:hidden">
                 <span>
                   <span className="block font-serif text-xl font-medium text-ink">
-                    {entries.moreTitle} ({entries.more.length})
+                    {entries.moreTitle} ({entries.groups.reduce((n, g) => n + g.items.length, 0)})
                   </span>
                   <span className="mt-1 block text-sm text-muted">{entries.moreNote}</span>
                 </span>
@@ -376,18 +244,22 @@ export default function HomePage({ t }: { t: Content }) {
                   +
                 </span>
               </summary>
-              <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {entries.more.map((e) => (
-                  <EntryCard key={e.id} e={e} cta={entries.cta} />
+              <div className="mt-6 grid gap-10 lg:grid-cols-2">
+                {entries.groups.map((g) => (
+                  <div key={g.title}>
+                    <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-copper">{g.title}</h3>
+                    <ul className="mt-2 divide-y divide-line">
+                      {g.items.map((e) => (
+                        <ServiceRow key={e.id} e={e} cta={entries.cta} />
+                      ))}
+                    </ul>
+                  </div>
                 ))}
               </div>
             </details>
             <p className="mt-8 text-sm text-muted">{ui.timeNote}</p>
           </div>
         </section>
-
-        {/* What stands behind each pillar */}
-        <PillarDepth id="ai" expertise={aiExpertise} principles={aiPrinciples} />
 
         {/* Own AI projects: evidence behind pillar 01 */}
         <section id="ai-work" className="grain bg-navy text-white">
@@ -426,35 +298,37 @@ export default function HomePage({ t }: { t: Content }) {
           </div>
         </section>
 
-        <PillarDepth id="leadership" expertise={leadership} principles={orgPrinciples} tinted />
-
-        {/* How I work */}
-        <section id="how-i-work" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-          <SectionTitle kicker={steps.kicker} title={steps.title} />
-          <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {steps.items.map((s, i) => (
-              <li key={s.title} className="border-t-2 border-ink pt-5">
-                <div className="flex items-baseline justify-between">
-                  <span className="font-serif text-lg text-copper">0{i + 1}</span>
-                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted">{s.when}</span>
-                </div>
-                <h3 className="mt-3 font-serif text-2xl font-medium">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{s.text}</p>
+        {/* Approach: principles for AI and for teams, and results behind them */}
+        <section id="approach" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+          <SectionTitle
+            kicker={approach.kicker}
+            title={
+              <>
+                {`${approach.title} `}
+                <em className="text-copper">{approach.accent}</em>
+              </>
+            }
+          />
+          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {approach.items.map((p, i) => (
+              <li key={p.title} className="flex flex-col rounded-3xl border border-line bg-white/50 p-6">
+                <span className="font-serif text-lg text-copper">0{i + 1}</span>
+                <h3 className="mt-3 font-serif text-xl font-medium leading-snug">{p.title}</h3>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{p.text}</p>
               </li>
             ))}
           </ol>
-
-          <div className="mt-16 rounded-3xl border border-line p-6 sm:p-8">
-            <Kicker>{models.kicker}</Kicker>
-            <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {models.items.map((m) => (
-                <div key={m.title}>
-                  <h3 className="font-bold">{m.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{m.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <h3 className="mt-12 text-xs font-bold uppercase tracking-[0.22em] text-copper">{approach.recordTitle}</h3>
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
+            {approach.record.map((r) => (
+              <li key={r} className="flex gap-3 text-ink/85">
+                <span className="mt-0.5 shrink-0 text-copper">
+                  <Icon name="check" className="size-5" />
+                </span>
+                {r}
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* About */}
@@ -492,6 +366,10 @@ export default function HomePage({ t }: { t: Content }) {
                   </li>
                 ))}
               </ul>
+              <h3 className="mt-8 text-xs font-bold uppercase tracking-[0.22em] text-copper-light">
+                {about.booksTitle}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">{about.books}</p>
               <a
                 href={site.linkedin}
                 data-umami-event="LinkedIn"
@@ -506,25 +384,28 @@ export default function HomePage({ t }: { t: Content }) {
           </div>
         </section>
 
-        {/* Bookshelf */}
-        <section className="bg-stone/60">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-            <SectionTitle kicker={bookshelf.kicker} title={bookshelf.title} />
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-              {bookshelf.items.map((b) => (
-                <li key={b.title} className="flex flex-col rounded-3xl bg-paper p-6">
-                  <span aria-hidden="true" className="h-1.5 w-10 rounded-full bg-copper" />
-                  <h3 className="mt-5 font-serif text-xl font-medium italic leading-snug">{b.title}</h3>
-                  <p className="mt-1 text-sm font-semibold text-ink/70">{b.author}</p>
-                  <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{b.text}</p>
+        {/* How I work: four steps in one strip */}
+        <section id="how-i-work" className="bg-stone/60">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <Kicker>{steps.kicker}</Kicker>
+            <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">{steps.title}</h2>
+            <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.items.map((s, i) => (
+                <li key={s.title} className="border-t-2 border-ink pt-4">
+                  <div className="flex items-baseline justify-between">
+                    <span className="font-serif text-lg text-copper">0{i + 1}</span>
+                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-muted">{s.when}</span>
+                  </div>
+                  <h3 className="mt-2 font-serif text-xl font-medium">{s.title}</h3>
+                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{s.text}</p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </section>
 
         {/* FAQ */}
-        <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28">
+        <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
           <SectionTitle kicker={faq.kicker} title={faq.title} />
           <div className="divide-y divide-line border-y border-line">
             {faq.items.map((f) => (

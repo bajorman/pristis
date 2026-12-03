@@ -19,12 +19,12 @@ npm run lint
 
 - `app/site.ts` – contact e-mail, LinkedIn link, analytics and paths
 - `app/content/en.ts` and `app/content/pl.ts` – the text of every section
-  (hero, problems, service pillars, engagements, AI experience, own AI
-  projects, leadership, steps, about, FAQ, contact) in English and Polish;
-  career facts follow the master CV
+  (hero, services, own AI projects, approach, about, steps, FAQ, contact)
+  in English and Polish; career facts follow the master CV
 - `app/components/HomePage.tsx` – the page layout, section by section; menu
-  entries jump to the sections' `id`s. The engagements section shows the
-  three main offers and folds the others under "Other engagements"
+  entries jump to the sections' `id`s. The services section shows the three
+  main offers, each opened by a client's question, and folds every other
+  service under "All services" in two groups (AI, technology leadership)
 - `app/components/SiteHeader.tsx` – sticky top bar; the mobile menu is an
   overlay that closes after a link is chosen or on Escape
 - `app/components/Logo.tsx` – ship mark (Latin *pristis*: a fast-sailing

@@ -1,6 +1,6 @@
 // Polish copy (served at /pl/). Same shape as en.ts, checked by the Content
 // type. No prices on the site: formats give typical durations only.
-import type { Content, Entry, Pillar } from "./en";
+import type { Content, Entry } from "./en";
 
 export const pl: Content = {
   locale: "pl",
@@ -16,9 +16,8 @@ export const pl: Content = {
 
   nav: [
     { href: "#services", label: "Usługi" },
-    { href: "#start", label: "Jak zacząć" },
-    { href: "#ai", label: "AI" },
-    { href: "#leadership", label: "Przywództwo" },
+    { href: "#ai-work", label: "Projekty AI" },
+    { href: "#approach", label: "Podejście" },
     { href: "#about", label: "O mnie" },
   ],
 
@@ -64,120 +63,23 @@ export const pl: Content = {
 
   industries: ["Bankowość", "Technologie lotnicze", "Energetyka", "Logistyka", "Ochrona zdrowia", "Sektor publiczny"],
 
-  problems: {
-    kicker: "Z czym zgłaszają się klienci",
-    title: "Pytania, które słyszę najczęściej",
-    items: [
-      {
-        q: "„Zrobiliśmy pilotaż AI. Skąd mamy wiedzieć, czy odpowiedzi są wystarczająco dobre?”",
-        a: "Bez zbioru testowego i miar jakości nikt tego nie wie. Dlatego praca z AI zaczyna się od ewaluacji – wtedy zarząd decyduje na podstawie faktów, a nie efektownego demo.",
-      },
-      {
-        q: "„Chcemy wdrożyć agentów AI, którzy sami wykonują działania w naszych systemach. Jak zachować kontrolę?”",
-        a: "Agent to nie chatbot: działa w Twoich systemach. Zanim dostanie dostęp, potrzebuje jasnego zakresu, zatwierdzania ważnych kroków przez człowieka, rejestru działań, limitów kosztów – i testów na realnych przypadkach.",
-      },
-      {
-        q: "„Potrzebujemy CTO, ale nie na pełen etat. Da się tak?”",
-        a: "Tak. Fractional CTO pracuje kilka dni w miesiącu nad strategią, architekturą, zespołem i dostarczaniem, a interim CTO wypełnia lukę do czasu zatrudnienia stałej osoby.",
-      },
-      {
-        q: "„Projekt jest opóźniony, budżet się kończy, a każdy raport mówi »prawie gotowe«. Co dalej?”",
-        a: "Potrzebne jest niezależne spojrzenie: gdzie projekt naprawdę jest, co go blokuje i jaki plan naprawczy obronisz przed zarządem. Zwykle zajmuje to dwa tygodnie.",
-      },
-    ],
-  },
-
-  pillars: {
-    kicker: "Usługi",
-    title: "Dwa filary,",
-    accent: "jeden partner.",
-    lead: "Wszystko, co robię, sprowadza się do dwóch rzeczy: żeby AI działało w praktyce i żeby organizacja technologiczna dowoziła. Każda usługa niżej ma jasne miejsce: o czym pozwala zdecydować i co następuje po niej.",
-    cta: "Porozmawiajmy o Twojej sytuacji",
-    items: [
-      {
-        id: "pillar-ai",
-        number: "01",
-        title: "AI w praktyce",
-        tagline: "Najpierw dowody, potem skala.",
-        lead: "AI, które działa na Twoich danych i w Twoich procesach, z jakością i kosztem zmierzonymi, zanim ktokolwiek zdecyduje o skalowaniu.",
-        icon: "spark",
-        services: [
-          {
-            title: "Strategia AI i wybór zastosowań",
-            text: "Warsztat decyzyjny dla zarządu: priorytety, ryzyka i kolejne decyzje. W razie potrzeby strategia z planem, właścicielami i finansowaniem – a dla każdego zastosowania wariant buduj / kup / odłóż, z punktem odniesienia i ryzykiem.",
-            format: "warsztat · 1–2 dni · strategia 3–4 tygodnie",
-          },
-          {
-            title: "Budowa aplikacji AI",
-            text: "Projektuję architekturę i prowadzę budowę: asystenci na wiedzy firmy (RAG), agenci korzystający z Twoich narzędzi, wybór modelu. Kto implementuje, kto utrzymuje system i jak przekazujemy kod – ustalamy na początku.",
-            format: "6–12 tygodni · projekt",
-          },
-          {
-            title: "Gotowość produkcyjna AI i agentów (LLMOps)",
-            text: "Kolejny etap po przeglądzie systemu AI: kryteria odbioru, zabezpieczenia i ochrona przed prompt injection, monitoring, procedury operacyjne i wskazany właściciel. Dla agentów także zakres uprawnień, zatwierdzanie kluczowych działań przez człowieka, rejestr działań i limity kosztów.",
-            format: "3–6 tygodni",
-          },
-          {
-            title: "AI dla zespołów inżynierskich",
-            text: "Zasady bezpiecznego korzystania z asystentów i agentów do programowania oraz mierzone wdrożenie: czas od zmiany do wdrożenia, poprawki po review i regresje – względem poziomu wyjściowego.",
-            format: "4–8 tygodni",
-          },
-        ],
-        note: "Ład w obszarze AI dopasowujemy do zastosowania: polityka korzystania z AI, rejestr systemów AI i wstępna kwalifikacja ryzyka według AI Act. Ocena prawna pozostaje po stronie Twoich prawników.",
-      },
-      {
-        id: "pillar-leadership",
-        number: "02",
-        title: "Przywództwo technologiczne",
-        tagline: "Doświadczony lider tam, gdzie go brakuje.",
-        lead: "Organizacja technologiczna, która dowozi przewidywalnie: jasny kierunek, solidna architektura, silni liderzy i projekty, które się kończą – jako fractional CTO kilka dni w miesiącu albo jako interim CTO na okres przejściowy.",
-        icon: "compass",
-        services: [
-          {
-            title: "Interim CTO",
-            text: "Na czas wakatu lub zmiany: mandat, dostępność, rytm pracy i przekazanie roli stałemu liderowi ustalamy przed startem.",
-            format: "określony czas",
-          },
-          {
-            title: "Audyt technologii i architektury",
-            text: "Dla firm bez nagłego kryzysu: co działa, co blokuje rozwój, gdzie jest dług technologiczny. Dostajesz rejestr ryzyk i plan zmian. Test penetracyjny bezpieczeństwa to osobna usługa.",
-            format: "3–5 tygodni",
-          },
-          {
-            title: "Dostarczanie i zarządzanie projektami",
-            text: "Przewidywalna realizacja projektów: krótka diagnoza z wynikiem na piśmie, a potem zmiany wdrażane przez 2–4 miesiące – priorytety, ład portfelowy, działające PMO i dopasowana metoda (PRINCE2, praktyki PMI, agile albo połączenie).",
-            format: "diagnoza 2–3 tygodnie · zmiany 2–4 miesiące",
-          },
-          {
-            title: "Procesy inżynierskie i projektowanie organizacji",
-            text: "Zwykle po audycie albo w ramach roli CTO: struktura zespołów pod szybki przepływ, mniej zależności, CI/CD i zarządzanie wydaniami. Mierzone przepływem, liczbą przekazań i czasem do produkcji.",
-            format: "2–4 miesiące",
-          },
-          {
-            title: "Rozwój liderów i rekrutacja",
-            text: "Mentoring jeden na jeden dla CTO i VP of Engineering, program dla menedżerów inżynierii oraz pomoc w rekrutacji na kluczowe role: projekt procesu, udział w ocenie kandydatów i plan sukcesji.",
-            format: "1:1 co miesiąc · grupa 3–6 miesięcy",
-          },
-        ],
-        note: "Ratowanie projektu IT, fractional CTO i Scaled Agile realizuję jako formy współpracy z określonym startem – zobacz niżej.",
-      },
-    ] as Pillar[],
-  },
-
+  // Services: the three engagements most clients start with (each opened by
+  // the client's question), then every other service, folded, in two groups.
+  // Entry ids match the hero offers (anchors, analytics).
   entries: {
-    kicker: "Jak zacząć",
+    kicker: "Usługi",
     title: "Zacznij od jednego konkretnego kroku,",
     accent: "a potem rozwijajmy współpracę.",
-    lead: "Każda forma współpracy ma określony rezultat, potrzebne dane i jasny sposób przekazania wyniku. Terminy są typowe i liczą się od chwili, gdy mamy dostęp do ludzi i danych.",
+    lead: "Większość klientów zaczyna od jednej z trzech form współpracy, każda z określonym rezultatem. Pozostałe usługi na nich się opierają.",
     cta: "Zapytaj o to",
-    featuredTitle: "Od tego zaczyna większość klientów",
-    moreTitle: "Pozostałe formy współpracy",
+    moreTitle: "Wszystkie usługi",
     moreNote: "Węższe lub kolejne kroki, często po jednej z trzech form powyżej.",
     featured: [
       {
         id: "ai-health-check",
         title: "Przegląd systemu AI",
         time: "2 tygodnie",
+        q: "„Zrobiliśmy pilotaż AI. Skąd mamy wiedzieć, czy jest wystarczająco dobry?”",
         text: "Dla CTO i właścicieli produktu po pilotażu. Jeden asystent, agent lub proces, sprawdzony na próbce realnych przypadków: jakość odpowiedzi, koszt zapytania, czas odpowiedzi, bezpieczeństwo i monitoring – a dla agentów uprawnienia, zatwierdzanie i rejestr działań. Dostajesz listę poprawek uszeregowaną według wpływu i rekomendację kolejnego kroku.",
         icon: "pulse",
       },
@@ -185,6 +87,7 @@ export const pl: Content = {
         id: "project-rescue",
         title: "Ratowanie projektu IT",
         time: "2 tygodnie",
+        q: "„Projekt jest opóźniony, budżet się kończy, a każdy raport mówi »prawie gotowe«.”",
         text: "Dla prezesa, CIO lub sponsora opóźnionego albo przekraczającego budżet projektu. Niezależna diagnoza i plan naprawczy 30/60/90 dni, którego obronisz przed zarządem. Prowadzenie naprawy to osobny, kolejny etap.",
         icon: "lifebuoy",
       },
@@ -192,104 +95,118 @@ export const pl: Content = {
         id: "fractional-cto",
         title: "Fractional CTO",
         time: "od 2 dni w miesiącu",
+        q: "„Potrzebujemy CTO, ale nie na pełen etat. Da się tak?”",
         text: "Doświadczone przywództwo technologiczne bez zatrudniania na etat: architektura, priorytety, zespół i dostarczanie, decydowane razem z Tobą w stałym rytmie. Także jako lider Twojego programu AI (fractional Chief AI Officer). Szerszy mandat wymaga więcej czasu w miesiącu, ustalonego na początku.",
         icon: "compass",
       },
     ] as Entry[],
-    more: [
+    groups: [
       {
-        id: "ai-sprint",
-        title: "AI Sprint",
-        time: "5 dni",
-        text: "Jeden proces, uzgodniona próbka danych i ograniczony prototyp z wynikiem testu, żeby decyzja „budujemy czy nie” opierała się na dowodach. Potrzebny jest sponsor, dostęp do danych, zatwierdzone środowisko i brak złożonej integracji; bez danych zaczynamy od diagnozy.",
-        icon: "bolt",
+        title: "AI w praktyce",
+        items: [
+          {
+            id: "ai-sprint",
+            title: "AI Sprint",
+            time: "5 dni",
+            text: "Jeden proces, uzgodniona próbka danych i ograniczony prototyp z wynikiem testu, żeby decyzja „budujemy czy nie” opierała się na dowodach. Potrzebny jest sponsor, dostęp do danych, zatwierdzone środowisko i brak złożonej integracji; bez danych zaczynamy od diagnozy.",
+            icon: "bolt",
+          },
+          {
+            id: "ai-strategy",
+            title: "Strategia AI i wybór zastosowań",
+            time: "warsztat 1–2 dni · strategia 3–4 tygodnie",
+            text: "Warsztat decyzyjny dla zarządu: priorytety, ryzyka i kolejne decyzje. W razie potrzeby strategia z planem, właścicielami i finansowaniem, a dla każdego zastosowania wariant buduj / kup / odłóż. Ład w obszarze AI dopasowany do zastosowania: polityka korzystania z AI, rejestr systemów AI i wstępna kwalifikacja ryzyka według AI Act; ocena prawna pozostaje po stronie Twoich prawników.",
+            icon: "compass",
+          },
+          {
+            id: "ai-engineering",
+            title: "Budowa aplikacji AI",
+            time: "6–12 tygodni",
+            text: "Projektuję architekturę i prowadzę budowę: asystenci na wiedzy firmy (RAG), agenci korzystający z Twoich narzędzi, wybór modelu. Kto implementuje, kto utrzymuje system i jak przekazujemy kod – ustalamy na początku.",
+            icon: "spark",
+          },
+          {
+            id: "llmops",
+            title: "Gotowość produkcyjna AI i agentów (LLMOps)",
+            time: "3–6 tygodni",
+            text: "Kolejny etap po przeglądzie systemu AI: kryteria odbioru, zabezpieczenia i ochrona przed prompt injection, monitoring, procedury operacyjne i wskazany właściciel. Dla agentów także zakres uprawnień, zatwierdzanie kluczowych działań przez człowieka, rejestr działań i limity kosztów.",
+            icon: "layers",
+          },
+          {
+            id: "ai-coding-pilot",
+            title: "AI dla zespołów inżynierskich",
+            time: "4–8 tygodni",
+            text: "Zasady bezpiecznego korzystania z asystentów i agentów do programowania, a potem pilotaż na porównywalnej pracy: czas od zmiany do wdrożenia, poprawki po review i regresje, zmierzone względem poziomu wyjściowego. Widzisz, czy zysk jest realny.",
+            icon: "chart",
+          },
+          {
+            id: "cost-optimisation",
+            title: "Optymalizacja kosztów chmury i AI",
+            time: "3–6 tygodni",
+            text: "Przegląd rachunków za chmurę i modele AI, z oszczędnościami, które da się wdrożyć i zmierzyć. Jeśli wynagrodzenie zależy od oszczędności, najpierw uzgadniamy punkt wyjścia, wolumeny, rabaty, koszty zmiany, okres pomiaru i jakość.",
+            icon: "chart",
+          },
+          {
+            id: "due-diligence",
+            title: "Techniczne due diligence, także AI",
+            time: "2–4 tygodnie",
+            text: "Dla funduszy VC i PE: technologia, architektura, zespół, zależność od dostawców i koszty – oraz to, czy AI w spółce to realna przewaga, czy nakładka na cudzy model. Rejestr ryzyk i podsumowanie dla komitetu inwestycyjnego.",
+            icon: "search",
+          },
+        ] as Entry[],
       },
       {
-        id: "ai-coding-pilot",
-        title: "Pilotaż asystentów AI dla programistów",
-        time: "4–6 tygodni",
-        text: "Zasady bezpieczeństwa i jakości kodu, a potem pilotaż na porównywalnej pracy: czas od zmiany do wdrożenia, poprawki po review i regresje, zmierzone względem poziomu wyjściowego. Widzisz, czy zysk jest realny.",
-        icon: "chart",
-      },
-      {
-        id: "scaled-agile",
-        title: "Scaled Agile (SAFe®)",
-        time: "pierwszy ART w 8–12 tygodni",
-        text: "Dla kilku zespołów pracujących nad jednym produktem. Po ocenie gotowości, mandatu i dostępności zespołów: strumienie wartości i uruchomienie pierwszego Agile Release Train (ART) z pierwszym PI Planning.",
-        icon: "train",
-      },
-      {
-        id: "due-diligence",
-        title: "Techniczne due diligence, także AI",
-        time: "2–4 tygodnie",
-        text: "Dla funduszy VC i PE: technologia, architektura, zespół, zależność od dostawców i koszty – oraz to, czy AI w spółce to realna przewaga, czy nakładka na cudzy model. Rejestr ryzyk i podsumowanie dla komitetu inwestycyjnego; zakres zależy od dostępu do danych.",
-        icon: "search",
-      },
-      {
-        id: "cost-optimisation",
-        title: "Optymalizacja kosztów chmury i AI",
-        time: "3–6 tygodni",
-        text: "Przegląd rachunków za chmurę i modele AI, z oszczędnościami, które da się wdrożyć i zmierzyć. Jeśli wynagrodzenie zależy od oszczędności, najpierw uzgadniamy punkt wyjścia, wolumeny, rabaty, koszty zmiany, okres pomiaru i jakość.",
-        icon: "chart",
-      },
-    ] as Entry[],
-  },
-
-  aiExpertise: {
-    kicker: "Za filarem 01",
-    title: "Obie strony AI:",
-    accent: "sala zarządu i budowa.",
-    lead: "Projekty AI upadają w dwóch miejscach: w sali zarządu, gdy oczekiwania buduje się na demo, i przy budowie, gdy nikt nie mierzy jakości i kosztów. Pracuję po obu stronach.",
-    items: [
-      {
-        title: "W sali zarządu",
-        text: "Wykształcenie z matematyki stosowanej: rozumiem, jak uczą się modele, dlaczego się mylą i gdzie są ich granice – i tłumaczę to zarządom prostym językiem.",
-        points: [
-          "Warsztaty dla zarządów bez szumu marketingowego",
-          "Uzasadnienie biznesowe z uczciwą opcją „nie róbcie tego”",
-          "Wpływ na role i ludzi, nie tylko na procesy",
-          "Polityka korzystania z AI i wstępna kwalifikacja ryzyka według AI Act",
-        ],
-        icon: "compass",
-      },
-      {
-        title: "Przy budowie",
-        text: "Praktyczne doświadczenie w dostarczaniu systemów AI i uczenia maszynowego – od pierwszego prototypu po produkcję.",
-        points: [
-          "Produkt uczenia maszynowego do sprzedaży usług lotniczych, zbudowany z globalnym partnerem technologicznym",
-          "W 2026 roku: aplikacja wieloagentowa LLM, produkcyjna aplikacja webowa i zaplanowany agent AI (szczegóły niżej)",
-          "Praktyka z RAG, agentami i ewaluacją na współczesnych modelach bazowych",
-          "Koszt, czas odpowiedzi i bezpieczeństwo wbudowane od pierwszego prototypu",
-        ],
-        icon: "spark",
+        title: "Przywództwo technologiczne",
+        items: [
+          {
+            id: "interim-cto",
+            title: "Interim CTO",
+            time: "określony czas",
+            text: "Na czas wakatu lub zmiany: mandat, dostępność, rytm pracy i przekazanie roli stałemu liderowi ustalamy przed startem.",
+            icon: "compass",
+          },
+          {
+            id: "tech-audit",
+            title: "Audyt technologii i architektury",
+            time: "3–5 tygodni",
+            text: "Dla firm bez nagłego kryzysu: co działa, co blokuje rozwój, gdzie jest dług technologiczny. Dostajesz rejestr ryzyk i plan zmian. Test penetracyjny bezpieczeństwa to osobna usługa.",
+            icon: "search",
+          },
+          {
+            id: "delivery",
+            title: "Dostarczanie i zarządzanie projektami",
+            time: "diagnoza 2–3 tygodnie · zmiany 2–4 miesiące",
+            text: "Przewidywalna realizacja projektów: priorytety, ład portfelowy, działające PMO i dopasowana metoda (PRINCE2, praktyki PMI, agile albo połączenie).",
+            icon: "layers",
+          },
+          {
+            id: "org-design",
+            title: "Procesy inżynierskie i projektowanie organizacji",
+            time: "2–4 miesiące",
+            text: "Struktura zespołów pod szybki przepływ, mniej zależności, CI/CD i zarządzanie wydaniami. Mierzone przepływem, liczbą przekazań i czasem do produkcji.",
+            icon: "flow",
+          },
+          {
+            id: "scaled-agile",
+            title: "Scaled Agile (SAFe®)",
+            time: "pierwszy ART w 8–12 tygodni",
+            text: "Dla kilku zespołów pracujących nad jednym produktem. Po ocenie gotowości, mandatu i dostępności zespołów: strumienie wartości i uruchomienie pierwszego Agile Release Train (ART) z pierwszym PI Planning.",
+            icon: "train",
+          },
+          {
+            id: "leadership-dev",
+            title: "Rozwój liderów i rekrutacja",
+            time: "1:1 co miesiąc · grupa 3–6 miesięcy",
+            text: "Mentoring jeden na jeden dla CTO i VP of Engineering, program dla menedżerów inżynierii oraz pomoc w rekrutacji na kluczowe role i plan sukcesji.",
+            icon: "compass",
+          },
+        ] as Entry[],
       },
     ],
   },
 
-  aiPrinciples: {
-    kicker: "Jak podchodzę do AI",
-    title: "Mniej szumu,",
-    accent: "więcej dowodów.",
-    items: [
-      {
-        title: "Zacznij od problemu, nie od modelu",
-        text: "Najpierw proces i miara, która ma znaczenie, potem technologia. Czasem najlepsza odpowiedź to prostsze narzędzie – albo w ogóle bez AI.",
-      },
-      {
-        title: "Najpierw ewaluacja, potem skala",
-        text: "Bez zbioru testowego i kryteriów jakości nie ma decyzji o wdrożeniu. Ewaluacja jest wbudowana od pierwszego prototypu, a nie dodana na końcu.",
-      },
-      {
-        title: "Znaj koszt każdej odpowiedzi",
-        text: "Koszt i czas odpowiedzi są częścią architektury, a nie niespodzianką na fakturze: właściwy model do zadania, cache i monitoring zużycia.",
-      },
-      {
-        title: "Człowiek w pętli",
-        text: "AI ma wspierać osąd doświadczonych ludzi, a nie po cichu go zastępować. Jasna odpowiedzialność, informacja zwrotna i możliwość korygowania systemu.",
-      },
-    ],
-  },
-
+  // Own AI projects from 2026 (master CV, section 4.11), described technically,
+  // without project names or private details.
   cases: {
     kicker: "Projekty AI z 2026 roku",
     title: "Systemy AI zbudowane w 2026 roku,",
@@ -333,6 +250,38 @@ export const pl: Content = {
     ],
   },
 
+  // Principles for AI and for teams, and results that back them.
+  approach: {
+    kicker: "Podejście",
+    title: "Mniej szumu,",
+    accent: "więcej dowodów.",
+    items: [
+      {
+        title: "Zacznij od problemu, nie od modelu",
+        text: "Najpierw proces i miara, która ma znaczenie, potem technologia. Czasem najlepsza odpowiedź to prostsze narzędzie – albo w ogóle bez AI.",
+      },
+      {
+        title: "Najpierw ewaluacja, potem skala",
+        text: "Bez zbioru testowego i kryteriów jakości nie ma wdrożenia. Koszt i czas odpowiedzi są częścią architektury, a nie niespodzianką na fakturze.",
+      },
+      {
+        title: "Projektuj zespoły pod przepływ",
+        text: "Struktura zespołów wyznacza tempo dostarczania bardziej niż jakakolwiek metodyka. Lider zarządza systemem, a nie każdym krokiem.",
+      },
+      {
+        title: "Szczerość i jasna odpowiedzialność",
+        text: "Uczciwa informacja zwrotna, jasne granice decyzji i człowiek w pętli – w zespołach i w systemach AI.",
+      },
+    ],
+    recordTitle: "Wyniki",
+    record: [
+      "Dział IT zbudowany od etapu startupu do ok. 100 osób w 2 lata, z produktem wdrożonym w 8 krajach",
+      "Czas dostarczania oprogramowania skrócony o połowę",
+      "Produkt uczenia maszynowego do sprzedaży usług lotniczych, zbudowany z globalnym partnerem technologicznym",
+      "Duże programy w bankowości, technologiach lotniczych i energetyce, prowadzone metodą, która pasuje",
+    ],
+  },
+
   steps: {
     kicker: "Jak pracuję",
     title: "Krótkie etapy, jasne zobowiązania",
@@ -340,119 +289,22 @@ export const pl: Content = {
       {
         when: "Tydzień 0",
         title: "Rozmowa wstępna",
-        text: "30 minut, bezpłatnie. Sprawdzamy, gdzie jesteś, czego potrzebujesz i czy jestem właściwą osobą, żeby pomóc.",
+        text: "30 minut, bezpłatnie: gdzie jesteś i czy jestem właściwą osobą, żeby pomóc.",
       },
       {
         when: "Tygodnie 1–3",
         title: "Diagnoza",
-        text: "Przegląd technologii, zespołu i procesów. Na piśmie: co zrobimy, jaki będzie rezultat i jak go zmierzymy.",
+        text: "Na piśmie: co zrobimy, jaki będzie rezultat i jak go zmierzymy.",
       },
       {
         when: "Tygodnie 4–12",
         title: "Realizacja",
-        text: "Pracuję z Twoim zespołem, a nie obok niego. Krótkie cykle i regularne przeglądy wyników z zarządem.",
+        text: "Z Twoim zespołem, a nie obok niego: krótkie cykle i regularne przeglądy z zarządem.",
       },
       {
         when: "Na koniec",
         title: "Przekazanie",
-        text: "Twój zespół przejmuje stery: dokumentacja, miary i instrukcje operacyjne. Pozostaję dostępny, gdy będę potrzebny.",
-      },
-    ],
-  },
-
-  models: {
-    kicker: "Formy współpracy",
-    items: [
-      { title: "Projekt o określonym zakresie", text: "Zakres i rezultat uzgodnione z góry." },
-      { title: "Stałe wsparcie", text: "Kilka dni w miesiącu, np. jako fractional CTO." },
-      { title: "Powiązanie z wynikiem", text: "Przy optymalizacji kosztów: wynagrodzenie powiązane z oszczędnościami mierzonymi względem uzgodnionego punktu wyjścia." },
-      { title: "Interim", text: "Rola lidera na określony czas, z mandatem i dostępnością ustalonymi na początku." },
-    ],
-  },
-
-  leadership: {
-    kicker: "Za filarem 02",
-    title: "Przywództwo w praktyce:",
-    accent: "ludzie, struktura, dostarczanie.",
-    lead: "Organizacje technologiczne zwalniają z dwóch powodów: struktura przestaje pasować do wielkości firmy, a dostarczanie traci rytm. Naprawiałem jedno i drugie – od środka.",
-    items: [
-      {
-        title: "Organizacja i ludzie",
-        text: "Budowa i prowadzenie organizacji inżynierskich – od kilku zespołów po ok. 300 inżynierów w kilku krajach.",
-        points: [
-          "Dział IT zbudowany od etapu startupu do ok. 100 osób w 2 lata, z produktem wdrożonym w 8 krajach",
-          "Struktura zespołów i architektura kształtowane razem",
-          "Liderzy rozwijani wewnątrz, z jasnymi poziomami decyzji",
-          "Szczera informacja zwrotna na co dzień, nie raz w roku",
-        ],
-        icon: "compass",
-      },
-      {
-        title: "Dostarczanie",
-        text: "Duże programy w bankowości, technologiach lotniczych i energetyce – prowadzone metodą, która pasuje, a nie tą, która jest modna.",
-        points: [
-          "Czas dostarczania oprogramowania skrócony o połowę",
-          "Scaled Agile wdrożony w kilku organizacjach",
-          "PMP®, PRINCE2® i Scrum, dopasowane do firmy",
-          "Ład portfelowy, na którym zarząd może polegać",
-        ],
-        icon: "layers",
-      },
-    ],
-  },
-
-  orgPrinciples: {
-    kicker: "Jak buduję organizacje",
-    title: "Cztery zasady,",
-    accent: "jeden system.",
-    items: [
-      {
-        title: "Projektuj zespoły pod przepływ",
-        text: "Struktura zespołów wyznacza tempo dostarczania bardziej niż jakakolwiek metodyka.",
-      },
-      {
-        title: "Zarządzaj systemem, nie ludźmi",
-        text: "Lider tworzy warunki do dobrej pracy, zamiast kontrolować każdy krok.",
-      },
-      {
-        title: "Szczerość buduje zaufanie",
-        text: "Jasna, uczciwa informacja zwrotna to forma szacunku – dla ludzi i dla wyników.",
-      },
-      {
-        title: "Strategia jest prosta, liczy się wykonanie",
-        text: "Kierunek mieści się na jednej stronie. Różnicę robi konsekwencja w działaniu.",
-      },
-    ],
-  },
-
-  bookshelf: {
-    kicker: "Biblioteczka",
-    title: "Książki, które ukształtowały moją pracę",
-    items: [
-      {
-        title: "Winning",
-        author: "Jack Welch, Suzy Welch",
-        text: "Szczerość, właściwi ludzie na właściwych miejscach i konsekwentne wykonanie.",
-      },
-      {
-        title: "Management 3.0",
-        author: "Jurgen Appelo",
-        text: "Zarządzanie systemem, a nie ludźmi – i realna odpowiedzialność zespołów.",
-      },
-      {
-        title: "Team Topologies",
-        author: "Matthew Skelton, Manuel Pais",
-        text: "Zespoły projektowane pod szybki przepływ, ze strukturą i architekturą kształtowanymi razem.",
-      },
-      {
-        title: "Quo vAIdis",
-        author: "Andrzej Dragan",
-        text: "Jak uczą się maszyny, co naprawdę potrafią i co to oznacza dla ludzi.",
-      },
-      {
-        title: "AI Engineering",
-        author: "Chip Huyen",
-        text: "Budowa produkcyjnych aplikacji na modelach bazowych – z ewaluacją na pierwszym miejscu.",
+        text: "Dokumentacja, miary i instrukcje operacyjne. Pozostaję dostępny, gdy będę potrzebny.",
       },
     ],
   },
@@ -462,11 +314,8 @@ export const pl: Content = {
     name: "Paweł Bajorek",
     role: "Założyciel, Pristis Management",
     text: [
-      "Od ponad 20 lat buduję oprogramowanie i zespoły, które je tworzą. Zaczynałem jako programista i architekt w dużym software house, potem prowadziłem programy w bankowości i w globalnej firmie technologicznej dla lotnictwa. Jako Software Engineering Director w globalnej firmie technologicznej z branży energetycznej kierowałem organizacją liczącą ok. 300 inżynierów.",
-      "Wykształcenie matematyczne pozwala mi rozumieć AI od środka – jak uczą się sieci neuronowe, dlaczego się mylą i gdzie są ich granice. Łączę to z praktyczną wiedzą o budowie systemów produkcyjnych na modelach bazowych: wyszukiwanie w wiedzy firmy, agenci, ewaluacja, dostrajanie oraz kontrola kosztów i czasu odpowiedzi. W technologiach lotniczych pracowałem z globalnym partnerem technologicznym nad produktem opartym na uczeniu maszynowym do sprzedaży usług lotniczych. Dziś buduję własne systemy AI jako właściciel produktu i architekt, kierując agentami AI do programowania – z ewaluacją, kontrolą kosztów i zabezpieczeniami od pierwszego dnia.",
-      "Moje podejście do przywództwa jest proste. Właściwi ludzie na właściwych miejscach, szczerość wobec nich i strategia na tyle jasna, żeby każdy mógł według niej działać. Potem zarządzanie systemem, a nie ludźmi: realna odpowiedzialność zespołów z jasnymi granicami decyzji i organizacja zaprojektowana tak, żeby praca płynęła szybko – ze strukturą zespołów i architekturą kształtowanymi razem i bez zespołów obciążonych ponad miarę.",
-      "Zarządzanie projektami to jedna z moich mocnych stron: mam certyfikaty PRINCE2 i Scrum, w 2011 roku zdobyłem PMP®, a Scaled Agile wdrażałem w kilku organizacjach. Nie bronię jednej metody – wybieram i dopasowuję tę, która pasuje do firmy.",
-      "Jestem matematykiem (AGH) i mam MBA. Z każdym klientem pracuję osobiście – bez przekazywania projektu juniorom i bez prezentacji, które niczego nie zmieniają.",
+      "Od ponad 20 lat buduję oprogramowanie i zespoły, które je tworzą: od programisty i architekta w dużym software house, przez programy w bankowości i w globalnej firmie technologicznej dla lotnictwa, po rolę Software Engineering Director w globalnej firmie technologicznej z branży energetycznej, gdzie kierowałem organizacją liczącą ok. 300 inżynierów. Mam certyfikaty PMP®, PRINCE2® i Scrum i wybieram metodę, która pasuje do firmy, a nie tę, która jest modna.",
+      "Jako matematyk (AGH, do tego MBA) rozumiem AI od środka – jak uczą się modele, dlaczego się mylą i gdzie są ich granice. Dziś buduję własne systemy AI jako właściciel produktu i architekt, kierując agentami AI do programowania – z ewaluacją, kontrolą kosztów i zabezpieczeniami od pierwszego dnia. Z każdym klientem pracuję osobiście – bez przekazywania projektu juniorom i bez prezentacji, które niczego nie zmieniają.",
     ],
     credentialsTitle: "Wykształcenie i certyfikaty",
     credentials: [
@@ -479,6 +328,8 @@ export const pl: Content = {
     ],
     nameNote:
       "Skąd nazwa? Po łacinie pristis oznaczała szybki okręt wojenny. Tak nazywał się też jeden ze statków Eneasza w „Eneidzie” Wergiliusza. Tak widzę swoją rolę: pomóc Ci wyznaczyć kurs i sprawnie poprowadzić zmianę do celu.",
+    booksTitle: "Książki, które ukształtowały moją pracę",
+    books: "Winning (Jack i Suzy Welch) · Management 3.0 (Jurgen Appelo) · Team Topologies (Matthew Skelton, Manuel Pais) · Quo vAIdis (Andrzej Dragan) · AI Engineering (Chip Huyen)",
     linkedin: "Profil na LinkedIn",
   },
 
@@ -487,28 +338,16 @@ export const pl: Content = {
     title: "Najczęstsze pytania",
     items: [
       {
-        q: "Kiedy warto się zgłosić?",
-        a: "Gdy masz już zespół techniczny i stoisz przed konkretną decyzją: czy rozwijać pilotaż AI, jak odzyskać kontrolę nad projektem albo jak wypełnić lukę w przywództwie technologicznym. Pracuję wyłącznie z firmami (B2B), od startupów po duże organizacje.",
-      },
-      {
         q: "Jak ustalamy koszt współpracy?",
-        a: "Po pierwszej rozmowie proponuję na piśmie zakres i wycenę dopasowane do Twojej sytuacji. Formy współpracy mają określony zakres i rezultat, więc z góry wiesz, co dostajesz.",
+        a: "Po pierwszej rozmowie proponuję na piśmie zakres i wycenę. Może to być projekt o określonym zakresie, kilka dni w miesiącu (np. jako fractional CTO), rola interim na określony czas albo – przy optymalizacji kosztów – wynagrodzenie powiązane z oszczędnościami mierzonymi względem uzgodnionego punktu wyjścia. Pracuję wyłącznie z firmami (B2B), w Polsce i za granicą, zdalnie i na miejscu.",
       },
       {
         q: "Tylko doradzasz, czy pomagasz też budować systemy AI?",
-        a: "Jedno i drugie. Projektuję architekturę, ustalam kryteria jakości i prowadzę budowę razem z Twoim zespołem. Kto pisze kod, kto utrzymuje system i jak go przekazujemy – ustalamy przed startem.",
+        a: "Jedno i drugie. Projektuję architekturę, ustalam kryteria jakości i prowadzę budowę razem z Twoim zespołem; kto pisze kod, kto utrzymuje system i jak go przekazujemy – ustalamy przed startem. Modele wybieram na podstawie testów na Twoich przypadkach, a nie publicznych rankingów.",
       },
       {
-        q: "Jakiego modelu AI powinniśmy używać?",
-        a: "To zależy od zadania i Twoich wymagań co do jakości, kosztu, czasu odpowiedzi i danych. Wybieram na podstawie testów na Twoich przypadkach, a nie publicznych rankingów – i często różne zadania dostają różne modele.",
-      },
-      {
-        q: "A bezpieczeństwo danych w projektach AI?",
-        a: "To pierwszy temat w każdym projekcie: wybór modeli i miejsca przetwarzania danych, zasady dostępu, poufność i to, jak dostawca modelu może korzystać z danych. Pomagam wdrożyć techniczne środki wynikające z RODO i AI Act oraz udokumentować role; ocenę prawną uzgadniamy z Twoimi prawnikami.",
-      },
-      {
-        q: "Czy pracujesz z klientami spoza Polski?",
-        a: "Tak. Większość kariery spędziłem w międzynarodowych, rozproszonych zespołach. Pracuję zdalnie i na miejscu.",
+        q: "Jak zachować kontrolę nad danymi i agentami AI?",
+        a: "To pierwszy temat w każdym projekcie: jakie modele, gdzie przetwarzane są dane, zasady dostępu i to, jak dostawca modelu może korzystać z danych. Agenci dostają jasny zakres uprawnień, zatwierdzanie kluczowych działań przez człowieka, rejestr działań i limity kosztów. Pomagam wdrożyć techniczne środki wynikające z RODO i AI Act; ocenę prawną uzgadniamy z Twoimi prawnikami.",
       },
     ],
   },
