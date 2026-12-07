@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: pl.meta.ogTitle,
     description: pl.meta.description,
-    images: asset("/images/og.jpg"),
+    images: asset("/images/og-pl.jpg"),
   },
 };
 

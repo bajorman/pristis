@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Content } from "../content/en";
-import type { Locale } from "../site";
+import { href as link, type Locale } from "../site";
 import Logo from "./Logo";
 
 type Props = {
@@ -32,8 +32,8 @@ export default function SiteHeader({ nav, ui, primary, switchHref, switchLang }:
       lang={switchLang}
       title={ui.switchTitle}
       aria-label={ui.switchTitle}
-      data-umami-event="Language switch"
-      data-umami-event-to={switchLang}
+      data-track="Language switch"
+      data-track-to={switchLang}
       className={className}
     >
       {ui.switchLabel}
@@ -57,7 +57,7 @@ export default function SiteHeader({ nav, ui, primary, switchHref, switchLang }:
 
         <nav aria-label={ui.mainMenu} className="hidden items-center gap-6 text-sm font-semibold lg:flex">
           {nav.map((item) => (
-            <a key={item.href} href={item.href} className="text-muted transition-colors hover:text-ink">
+            <a key={item.href} href={link(item.href)} className="text-muted transition-colors hover:text-ink">
               {item.label}
             </a>
           ))}
@@ -66,8 +66,8 @@ export default function SiteHeader({ nav, ui, primary, switchHref, switchLang }:
           )}
           <a
             href="#contact"
-            data-umami-event="Request call"
-            data-umami-event-location="header"
+            data-track="Request call"
+            data-track-location="header"
             className="rounded-full bg-ink px-5 py-2.5 text-white transition-colors hover:bg-copper"
           >
             {ui.bookCall}
@@ -96,7 +96,7 @@ export default function SiteHeader({ nav, ui, primary, switchHref, switchLang }:
           {[...nav, { href: "#contact", label: ui.contact }].map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={link(item.href)}
               onClick={() => setOpen(false)}
               className="block border-b border-line/70 py-3.5 font-serif text-xl"
             >

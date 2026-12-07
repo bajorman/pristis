@@ -1,5 +1,5 @@
 import type { Content } from "../content/en";
-import { asset, company, paths, site } from "../site";
+import { asset, company, href, paths, site } from "../site";
 import Logo from "./Logo";
 
 // Footer shared by the home and privacy pages of both languages. Menu links
@@ -15,7 +15,7 @@ export default function SiteFooter({ t }: { t: Content }) {
         </a>
         <nav aria-label={t.ui.footerMenu} className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
           {t.nav.map((n) => (
-            <a key={n.href} href={`${home}${n.href}`} className="hover:text-ink">
+            <a key={n.href} href={n.href.startsWith("#") ? `${home}${n.href}` : href(n.href)} className="hover:text-ink">
               {n.label}
             </a>
           ))}

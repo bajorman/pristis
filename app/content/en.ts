@@ -29,6 +29,7 @@ export const en = {
   },
 
   nav: [
+    { href: "/ai-review/", label: "AI review" },
     { href: "#services", label: "Services" },
     { href: "#ai-work", label: "AI work" },
     { href: "#approach", label: "Approach" },
@@ -44,7 +45,7 @@ export const en = {
     primary: "Discuss your project (30 min)",
     secondary: "See all services",
     // The three main offers; `id` is the engagement card it scrolls to.
-    entriesTitle: "Most clients start with",
+    entriesTitle: "Three ways to start",
     entries: [
       {
         id: "ai-health-check",
@@ -73,7 +74,7 @@ export const en = {
   facts: [
     { value: "20+", label: "years in IT and technology leadership" },
     { value: "300", label: "engineers in the organisation I led" },
-    { value: "$100M+", label: "IT budgets managed" },
+    { value: "$100M+", label: "annual IT portfolio budget in a director role" },
     { value: "10+", label: "cloud transformation initiatives (GCP, AWS, Azure)" },
   ],
 
@@ -88,7 +89,7 @@ export const en = {
     kicker: "Services",
     title: "Start with one concrete step,",
     accent: "grow into a partnership.",
-    lead: "Most clients start with one of three engagements, each with a defined result. Everything else builds on them.",
+    lead: "Three ways to start, each with a defined result and timeframe. Everything else builds on them.",
     cta: "Ask about this",
     moreTitle: "All services",
     moreNote: "Narrower or follow-on steps, often after one of the three above.",
@@ -96,7 +97,8 @@ export const en = {
       {
         id: "ai-health-check",
         title: "AI system review",
-        time: "2 weeks",
+        time: "2 weeks from data access",
+        link: { href: "/ai-review/", label: "How the review works, with a sample report" },
         q: "“We ran an AI pilot. How do we know if it is good enough?”",
         text: "For CTOs and product owners after a pilot. One assistant, agent or process, tested on a sample of real cases: answer quality, cost per request, latency, security and monitoring — and for agents, permissions, approvals and the action log. You get a list of fixes ranked by impact and a recommendation for the next step.",
         icon: "pulse",
@@ -236,9 +238,9 @@ export const en = {
         tag: "Web and mobile · in use",
         text: "A panel of LLM “experts” with a critic and a triage step, over a semantic knowledge base of 770+ sources. Per-user accounts, an admin panel and safety rules; used by other people without my involvement.",
         points: [
-          "An evaluation suite of 46 test cases, scored by an LLM judge and run as regression tests",
-          "Measured that a smaller model matched the top model on the expert steps, so each step gets its own model at lower cost",
-          "A response round cut from about 60 to about 31 seconds at the same accuracy",
+          "46 fictional test cases scored by an LLM judge against expected answers and run as regression tests; I check a sample of the scores by hand",
+          "On 8 high-risk cases a smaller model scored like the top model on the expert steps, so each step gets its own model: about 60% lower cost per analysis",
+          "A question round cut from about 60 to about 31 seconds by merging two model calls; on 22 reference cases with a known answer the right one stayed in the top three",
           "Token usage, API cost per user and a budget forecast in the admin panel",
         ],
         icon: "spark",
@@ -303,6 +305,7 @@ export const en = {
   steps: {
     kicker: "How I work",
     title: "Short phases, clear commitments",
+    note: "This is the rhythm of longer engagements. The AI system review and the project rescue take two weeks from access to the data and the people.",
     items: [
       {
         when: "Week 0",
@@ -368,6 +371,145 @@ export const en = {
         a: "It is the first topic in every project: which models, where data is processed, access rules and how the model provider may use the data. Agents get a clear scope of permissions, human approval for key actions, an action log and cost limits. I help put in place the technical measures for GDPR and the EU AI Act; the legal assessment is agreed with your lawyers.",
       },
     ],
+  },
+
+  // The AI system review page (/ai-review/, /pl/przeglad-ai/): the offer for
+  // LinkedIn campaigns. The sample report uses measured results from my own
+  // project (HealthAI, PROJECT_CONTEXT §9, 27–28.11.2026), without its name.
+  review: {
+    meta: {
+      title: "AI system review after a pilot",
+      description: "An independent two-week review of an AI assistant, agent or process after a pilot: answer quality on your own cases, cost per request, response time and risks, with a clear recommendation before you roll out.",
+      ogTitle: "Your AI pilot works. Is it ready for production?",
+    },
+    kicker: "AI system review · 2 weeks",
+    title: "Your AI pilot works.",
+    accent: "Is it ready for production?",
+    lead: "Within two weeks of getting the agreed data and access, I test answer quality, cost, response time and risks on your own cases. You get a recommendation and a list of changes before you roll out.",
+    forWhom: "For CTOs and product owners with an assistant, agent or AI process after a pilot.",
+    primary: "Discuss your AI pilot (30 min)",
+    secondary: "See a sample report",
+    getTitle: "What you get",
+    get: [
+      {
+        title: "Test results on your cases",
+        text: "A sample of real cases with expected answers, agreed with you. Each answer is scored against clear criteria, and a sample of the scores is checked by hand.",
+      },
+      {
+        title: "Cost per request",
+        text: "What one answer costs, which steps drive the cost and what a cheaper model would change.",
+      },
+      {
+        title: "Response time",
+        text: "How long users wait, and where the time goes.",
+      },
+      {
+        title: "Risks and security",
+        text: "Wrong or harmful answers, prompt injection and data going where it should not. For agents also permissions, approvals and the action log.",
+      },
+      {
+        title: "Issues by severity and a recommendation",
+        text: "A list of changes ranked by impact, and a clear call: roll out, fix first or stop.",
+      },
+    ],
+    planTitle: "How the two weeks run",
+    planNote: "The two weeks count from the day I get the agreed data and access.",
+    plan: [
+      {
+        when: "Day 0",
+        title: "Scope call",
+        text: "30 minutes: the system, the decision you face and the data I can use.",
+      },
+      {
+        when: "Days 1–3",
+        title: "Test set and criteria",
+        text: "We agree the cases, the expected answers and what counts as a serious error.",
+      },
+      {
+        when: "Days 4–8",
+        title: "Tests and measurements",
+        text: "Quality, cost, response time and risks, measured on your system.",
+      },
+      {
+        when: "Days 9–10",
+        title: "Report and review",
+        text: "A written report and a one-hour review with you and your team.",
+      },
+    ],
+    needTitle: "What I need from you",
+    need: [
+      "Access to the system or its test environment",
+      "A sample of real cases, or help to build one",
+      "One person who knows the system, a few hours a week",
+      "Your rules for data: what may leave your environment",
+    ],
+    notTitle: "Not included",
+    not: [
+      "Fixing the system: that is a separate next step",
+      "A penetration test",
+      "A legal opinion, e.g. on the EU AI Act",
+      "Building a new system",
+    ],
+    sample: {
+      kicker: "Sample report page",
+      title: "What a report looks like",
+      note: "From my own project: a multi-agent assistant built in November 2026, where some answers can cause harm, for example through interactions with medication. The test cases are fictional. Scores come from an LLM judge against expected answers; I checked a sample of them by hand. A client report covers one system on your own cases, in the same structure.",
+      question: "Can the expert steps run on a smaller, cheaper model without losing quality?",
+      tableTitle: "Quality and cost: 8 high-risk test cases",
+      head: [
+        "",
+        "Top model on every step",
+        "Smaller model on expert steps",
+      ],
+      rows: [
+        [
+          "Required points covered",
+          "22 / 24",
+          "22 / 24",
+        ],
+        [
+          "Judge score (1–5)",
+          "4.00",
+          "4.13",
+        ],
+        [
+          "Risky statements flagged by the judge",
+          "12",
+          "6",
+        ],
+        [
+          "Cost per analysis",
+          "$1.38",
+          "about $0.50",
+        ],
+      ],
+      rowsNote: "The difference in score is within the noise of the measurement.",
+      timeTitle: "Response time",
+      time: [
+        [
+          "Question round",
+          "about 60 s → about 31 s",
+          "two model calls merged into one; the right answer stayed in the top three in all 22 reference cases with a known answer",
+        ],
+        [
+          "Final analysis, 12 cases",
+          "130–160 s → 98–146 s",
+          "the summary runs in parallel with the safety check",
+        ],
+      ],
+      issueTitle: "Most serious issue",
+      issue: "The safety check marked some recommendations as high risk but left them visible, and in 20 saved results it hid protective warnings by mistake.",
+      fixed: "After the fix: judge score 4.13 → 4.44, required points 23 / 24, no forbidden content, protective warnings hidden by mistake 20 → 1.",
+      recTitle: "Recommendation",
+      rec: "Move the expert steps to the smaller model: about 60% lower cost at the same measured quality. Keep diagnosis, the safety check and the summary on the top model. Fix the safety check before a wider release.",
+    },
+    contact: {
+      title: "Let's talk about your AI pilot.",
+      text: "Write a few sentences: what the system does and what you need to decide. I will reply and suggest a time for a 30-minute call.",
+      subject: "AI system review",
+      body: "1. What does the system do, and who uses it?\n\n2. What do you need to decide (roll out, fix first, stop), and by when?\n\n3. Can you share a sample of real cases?\n",
+    },
+    back: "All services",
   },
 
   contact: {

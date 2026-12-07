@@ -14,5 +14,9 @@ const page = (en: string, pl: string, priority: number, changeFrequency: "monthl
   }));
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...page("/", "/pl/", 1, "monthly"), ...page("/privacy/", "/pl/privacy/", 0.2, "yearly")];
+  return [
+    ...page("/", "/pl/", 1, "monthly"),
+    ...page("/ai-review/", "/pl/przeglad-ai/", 0.9, "monthly"),
+    ...page("/privacy/", "/pl/privacy/", 0.2, "yearly"),
+  ];
 }

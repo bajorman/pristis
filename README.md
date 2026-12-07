@@ -25,6 +25,13 @@ npm run lint
   entries jump to the sections' `id`s. The services section shows the three
   main offers, each opened by a client's question, and folds every other
   service under "All services" in two groups (AI, technology leadership)
+- `app/components/ReviewPage.tsx` – the AI system review page (`/ai-review/`,
+  `/pl/przeglad-ai/`, copy in `review` in the content files): one offer, a
+  sample report page with measured results from my own project, and a
+  contact block whose e-mail already has the subject and three questions
+- `app/components/ClickTracker.tsx` – sends `data-track` click events to
+  Umami without holding the click; Umami's own `data-umami-event` would delay
+  a link until the analytics request finishes
 - `app/components/SiteHeader.tsx` – sticky top bar; the mobile menu is an
   overlay that closes after a link is chosen or on Escape
 - `app/components/Logo.tsx` – ship mark (Latin *pristis*: a fast-sailing
@@ -35,7 +42,9 @@ npm run lint
 - `app/globals.css` – colour tokens (paper, navy, copper) and fonts
   (Fraunces for headings, Manrope for text, self-hosted by next/font)
 - `public/images/` – portraits resized from the originals in
-  `C:\HAI\PristisManagement\zdjecia` and `og.jpg` (1200x630 link preview)
+  `C:\HAI\PristisManagement\zdjecia` and the 1200x630 link previews
+  (`og.jpg`, `og-pl.jpg`, `og-ai-review.jpg`, `og-przeglad-ai.jpg`), made from
+  `og/card.html`
 
 The site is built as a static export (`output: "export"` in `next.config.ts`),
 so `out/` can be hosted on any static host.

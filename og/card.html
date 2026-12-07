@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Source of the link-preview images (public/images/og*.jpg, 1200x630). Serve the repository root (e.g. copy this file to public/ during npm run dev), open card.html?v=en-home | pl-home | en-review | pl-review at 1200x630, take a screenshot and save it as JPG. Not part of the site build. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #f6f3ee; font-family: Manrope, sans-serif; color: #0c1a2a; position: relative; }
+  .left { position: absolute; left: 72px; top: 64px; width: 720px; bottom: 56px; display: flex; flex-direction: column; }
+  .kicker { font-size: 20px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #b4532a; }
+  h1 { margin-top: 26px; font-family: Fraunces, serif; font-weight: 500; font-size: 64px; line-height: 1.04; letter-spacing: -0.01em; }
+  h1 em { display: block; margin-top: 8px; font-weight: 400; color: #b4532a; }
+  .tags { margin-top: 30px; font-size: 24px; font-weight: 700; color: #5b6573; }
+  .brand { margin-top: auto; display: flex; align-items: center; gap: 14px; }
+  .brand b { display: block; font-family: Fraunces, serif; font-size: 30px; font-weight: 600; line-height: 1; }
+  .brand span { display: block; margin-top: 4px; font-size: 13px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; color: #5b6573; }
+  .who { margin-left: 22px; padding-left: 22px; border-left: 2px solid #d9d1c4; font-size: 20px; font-weight: 700; color: #5b6573; }
+  .photo { position: absolute; right: 64px; top: 70px; width: 300px; height: 400px; }
+  .photo .block { position: absolute; left: 34px; top: 54px; right: -16px; bottom: -16px; background: #b4532a; border-radius: 28px; }
+  .photo img { position: relative; width: 300px; height: 400px; object-fit: cover; object-position: top; border-radius: 28px; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <p class="kicker" id="k"></p>
+    <h1><span id="t"></span><em id="a"></em></h1>
+    <p class="tags" id="g"></p>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="52" height="52"><defs><clipPath id="c"><rect width="40" height="40" rx="9"/></clipPath></defs><g clip-path="url(#c)"><rect width="40" height="40" fill="#0f2438"/><g fill="#e59a6c"><path d="M14.5 23.5 C16 15 21 8.5 30.5 5 C28.2 11 28 17.5 31.5 23.5 Z"/><path d="M7 25 H33.5 L39 23 L33.5 28.2 H11.5 Q8 27.3 7 25 Z"/></g><g fill="none" stroke="#e59a6c" stroke-linecap="round"><path d="M33 30 Q35.5 31.2 38.5 30" stroke-width="1.3"/><path d="M1 25.5 H5.5 M2.5 28.5 H9 M0.5 31.5 H6" stroke-width="1.3" opacity="0.6"/><path d="M12 31 Q22 33 33 30" stroke-width="1.1" opacity="0.45"/></g></g></svg>
+      <div><b>Pristis</b><span>Management</span></div>
+      <p class="who">Paweł Bajorek</p>
+    </div>
+  </div>
+  <div class="photo"><div class="block"></div><img src="../public/images/pawel-hero.jpg" alt=""></div>
+<script>
+  const v = {
+    "en-home": ["Consulting for CEOs and CTOs", "Get AI ready for production.", "Get IT projects back on track.", "AI system review · IT project rescue · Fractional CTO"],
+    "pl-home": ["Doradztwo dla prezesów i CTO", "AI gotowe do wdrożenia.", "Projekty IT z powrotem na torach.", "Przegląd systemu AI · Ratowanie projektów IT · Fractional CTO"],
+    "en-review": ["AI pilot review · 2 weeks", "Your AI pilot works.", "Is it ready for production?", "Quality · Cost · Risk — and a clear recommendation"],
+    "pl-review": ["Przegląd pilotażu AI · 2 tygodnie", "Po pilotażu AI:", "wdrażać, poprawić czy wstrzymać?", "Jakość · Koszt · Ryzyko — i jasna rekomendacja"],
+  }[new URLSearchParams(location.search).get("v") || "en-review"];
+  [k.textContent, t.textContent, a.textContent, g.textContent] = v;
+</script>
+</body>
+</html>

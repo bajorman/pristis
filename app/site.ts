@@ -28,18 +28,22 @@ export type Locale = "en" | "pl";
 export const asset = (path: string) =>
   `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
-// Home and privacy paths per language; English is the default at the root.
+// Page paths per language; English is the default at the root.
 export const paths = {
-  en: { home: "/", privacy: "/privacy/" },
-  pl: { home: "/pl/", privacy: "/pl/privacy/" },
+  en: { home: "/", privacy: "/privacy/", review: "/ai-review/" },
+  pl: { home: "/pl/", privacy: "/pl/privacy/", review: "/pl/przeglad-ai/" },
 } as const;
+
+// A menu link: "#section" stays as is, a page path gets the base path.
+export const href = (h: string) => (h.startsWith("#") ? h : asset(h));
 
 // Anchor of an entry-point card. Entry ids are shared by both languages, so
 // the hero links, the cards and the analytics events stay the same.
 export const entryAnchor = (id: string) => `start-${id}`;
 
-export const mailto = (subject: string) =>
-  `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+// A mailto link with the subject and, optionally, a draft of the message.
+export const mailto = (subject: string, body?: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 
 // Test build (repository variable SITE_PREVIEW=1 in the test repository,
 // served at testingpristis.pristismanagement.com): search engines are told

@@ -10,7 +10,14 @@ import Icon from "./Icon";
 // place with the address visible, a copy button, and a mailto link that
 // already has the right subject. mailto alone does nothing when the visitor
 // has no default e-mail program, so it is never the only way to get in touch.
-export default function ContactActions({ t }: { t: Content["contact"] }) {
+// A page about one offer passes `preset`: its subject and a draft message.
+export default function ContactActions({
+  t,
+  preset,
+}: {
+  t: Content["contact"];
+  preset?: { subject: string; body: string };
+}) {
   const [topic, setTopic] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -23,7 +30,7 @@ export default function ContactActions({ t }: { t: Content["contact"] }) {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
-  const subject = topic ?? t.subject;
+  const subject = topic ?? preset?.subject ?? t.subject;
 
   const copy = async () => {
     try {
@@ -50,13 +57,17 @@ export default function ContactActions({ t }: { t: Content["contact"] }) {
           onClick={copy}
           className="mt-2 rounded-full border border-white/40 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-white hover:text-copper"
         >
-          <span aria-live="polite">{copied ? t.copied : t.copy}</span>
+          {copied ? t.copied : t.copy}
         </button>
+        {/* Announced by screen readers when the address is copied. */}
+        <span className="sr-only" role="status">
+          {copied ? t.copied : ""}
+        </span>
       </div>
       <a
-        href={mailto(subject)}
-        data-umami-event="Email me"
-        data-umami-event-location="contact-button"
+        href={mailto(subject, preset?.body)}
+        data-track="Email me"
+        data-track-location="contact-button"
         className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 font-semibold text-white transition hover:bg-white hover:text-ink"
       >
         {t.button} <Icon name="arrow" className="size-4" />

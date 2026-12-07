@@ -1,6 +1,7 @@
 import { Fraunces, Manrope } from "next/font/google";
 import Script from "next/script";
 import { analytics, preview, type Locale } from "../site";
+import ClickTracker from "./ClickTracker";
 
 // Fonts are declared once here and shared by both root layouts.
 const manrope = Manrope({
@@ -25,13 +26,17 @@ export default function RootShell({ lang, children }: { lang: Locale; children: 
     <html lang={lang} className={`${manrope.variable} ${fraunces.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         {children}
+        <ClickTracker />
         {/* Cookieless analytics (Umami Cloud); counts only on the live domain.
-            Left out of the test build entirely. */}
+            Left out of the test build entirely. Query strings and #fragments
+            are not sent, only the page path. */}
         {!preview && (
           <Script
             src={analytics.src}
             data-website-id={analytics.websiteId}
             data-domains={analytics.domains}
+            data-exclude-search="true"
+            data-exclude-hash="true"
             strategy="afterInteractive"
           />
         )}

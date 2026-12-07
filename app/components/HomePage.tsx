@@ -55,15 +55,27 @@ function EntryCard({ e, cta }: { e: Entry; cta: string }) {
       </div>
       <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-muted">{e.time}</p>
       <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted">{e.text}</p>
-      <a
-        href="#contact"
-        data-topic={e.title}
-        data-umami-event="Package enquiry"
-        data-umami-event-package={e.id}
-        className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-copper"
-      >
-        {cta} <Icon name="arrow" className="size-4" />
-      </a>
+      <div className="mt-5 flex flex-col gap-2">
+        {e.link && (
+          <a
+            href={asset(e.link.href)}
+            data-track="Offer page"
+            data-track-package={e.id}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-copper hover:text-ink"
+          >
+            {e.link.label} <Icon name="arrow" className="size-4" />
+          </a>
+        )}
+        <a
+          href="#contact"
+          data-topic={e.title}
+          data-track="Package enquiry"
+          data-track-package={e.id}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-copper"
+        >
+          {cta} <Icon name="arrow" className="size-4" />
+        </a>
+      </div>
     </div>
   );
 }
@@ -80,8 +92,8 @@ function ServiceRow({ e, cta }: { e: Entry; cta: string }) {
       <a
         href="#contact"
         data-topic={e.title}
-        data-umami-event="Package enquiry"
-        data-umami-event-package={e.id}
+        data-track="Package enquiry"
+        data-track-package={e.id}
         className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-copper"
       >
         {cta} <Icon name="arrow" className="size-4" />
@@ -118,8 +130,8 @@ export default function HomePage({ t }: { t: Content }) {
               <div className="mt-9 flex flex-wrap gap-3">
                 <a
                   href="#contact"
-                  data-umami-event="Request call"
-                  data-umami-event-location="hero"
+                  data-track="Request call"
+                  data-track-location="hero"
                   className="inline-flex items-center gap-2 rounded-full bg-copper px-6 py-3.5 font-semibold text-white transition hover:bg-ink"
                 >
                   {hero.primary}
@@ -160,9 +172,12 @@ export default function HomePage({ t }: { t: Content }) {
               {hero.entries.map((e) => (
                 <a
                   key={e.id}
-                  href={`#${entryAnchor(e.id)}`}
-                  data-umami-event="Hero offer"
-                  data-umami-event-offer={e.id}
+                  href={
+                    // The AI review has its own page; the others scroll to their card.
+                    e.id === "ai-health-check" ? asset(paths[t.locale].review) : `#${entryAnchor(e.id)}`
+                  }
+                  data-track="Hero offer"
+                  data-track-offer={e.id}
                   className="group flex items-start gap-3 rounded-2xl border border-line bg-white/50 p-5 transition hover:border-copper/60 hover:bg-white"
                 >
                   <span className="mt-0.5 shrink-0 text-copper">
@@ -372,8 +387,8 @@ export default function HomePage({ t }: { t: Content }) {
               <p className="mt-3 text-sm leading-relaxed text-white/75">{about.books}</p>
               <a
                 href={site.linkedin}
-                data-umami-event="LinkedIn"
-                data-umami-event-location="about"
+                data-track="LinkedIn"
+                data-track-location="about"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-10 inline-flex items-center gap-2 font-semibold text-copper-light hover:text-white"
@@ -401,6 +416,7 @@ export default function HomePage({ t }: { t: Content }) {
                 </li>
               ))}
             </ol>
+            <p className="mt-6 text-sm text-muted">{steps.note}</p>
           </div>
         </section>
 
@@ -439,8 +455,8 @@ export default function HomePage({ t }: { t: Content }) {
                 <ContactActions t={contact} />
                 <a
                   href={site.linkedin}
-                  data-umami-event="LinkedIn"
-                  data-umami-event-location="contact"
+                  data-track="LinkedIn"
+                  data-track-location="contact"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-full border border-white/40 px-6 py-3.5 text-center font-semibold transition hover:bg-white/10"

@@ -15,6 +15,7 @@ export const pl: Content = {
   },
 
   nav: [
+    { href: "/pl/przeglad-ai/", label: "Przegląd AI" },
     { href: "#services", label: "Usługi" },
     { href: "#ai-work", label: "Projekty AI" },
     { href: "#approach", label: "Podejście" },
@@ -28,7 +29,7 @@ export const pl: Content = {
     lead: "Pomagam zarządom i liderom technologii ocenić jakość oraz koszt systemów AI, ratować zagrożone projekty i prowadzić zespoły jako fractional CTO. Ponad 20 lat budowania organizacji inżynierskich – i pracujesz bezpośrednio ze mną.",
     primary: "Porozmawiajmy o projekcie (30 min)",
     secondary: "Zobacz wszystkie usługi",
-    entriesTitle: "Najczęściej zaczynamy od",
+    entriesTitle: "Trzy sposoby na start",
     entries: [
       {
         id: "ai-health-check",
@@ -57,7 +58,7 @@ export const pl: Content = {
   facts: [
     { value: "20+", label: "lat w IT i przywództwie technologicznym" },
     { value: "300", label: "inżynierów w organizacji, którą kierowałem" },
-    { value: "$100M+", label: "budżetów IT, którymi zarządzałem" },
+    { value: "$100M+", label: "roczny budżet portfela IT w roli dyrektorskiej" },
     { value: "10+", label: "transformacji chmurowych (GCP, AWS, Azure)" },
   ],
 
@@ -70,7 +71,7 @@ export const pl: Content = {
     kicker: "Usługi",
     title: "Zacznij od jednego konkretnego kroku,",
     accent: "a potem rozwijajmy współpracę.",
-    lead: "Większość klientów zaczyna od jednej z trzech form współpracy, każda z określonym rezultatem. Pozostałe usługi na nich się opierają.",
+    lead: "Trzy sposoby rozpoczęcia współpracy, każdy z określonym rezultatem i czasem. Pozostałe usługi na nich się opierają.",
     cta: "Zapytaj o to",
     moreTitle: "Wszystkie usługi",
     moreNote: "Węższe lub kolejne kroki, często po jednej z trzech form powyżej.",
@@ -78,7 +79,8 @@ export const pl: Content = {
       {
         id: "ai-health-check",
         title: "Przegląd systemu AI",
-        time: "2 tygodnie",
+        time: "2 tygodnie od dostępu do danych",
+        link: { href: "/pl/przeglad-ai/", label: "Jak wygląda przegląd i przykładowy raport" },
         q: "„Zrobiliśmy pilotaż AI. Skąd mamy wiedzieć, czy jest wystarczająco dobry?”",
         text: "Dla CTO i właścicieli produktu po pilotażu. Jeden asystent, agent lub proces, sprawdzony na próbce realnych przypadków: jakość odpowiedzi, koszt zapytania, czas odpowiedzi, bezpieczeństwo i monitoring – a dla agentów uprawnienia, zatwierdzanie i rejestr działań. Dostajesz listę poprawek uszeregowaną według wpływu i rekomendację kolejnego kroku.",
         icon: "pulse",
@@ -218,9 +220,9 @@ export const pl: Content = {
         tag: "Web i telefon · w użyciu",
         text: "Panel „ekspertów” LLM z krytykiem i etapem triażu, na semantycznej bazie wiedzy z ponad 770 źródeł. Konta użytkowników, panel administratora i zasady bezpieczeństwa; korzystają z niej inne osoby beze mnie.",
         points: [
-          "Zestaw ewaluacyjny 46 przypadków testowych, oceniany przez model-sędziego (LLM-as-a-judge) i uruchamiany jako testy regresji",
-          "Pomiar pokazał, że mniejszy model dorównuje najmocniejszemu w krokach eksperckich, więc każdy krok dostaje własny model, taniej",
-          "Runda odpowiedzi skrócona z ok. 60 do ok. 31 sekund przy tej samej trafności",
+          "46 fikcyjnych przypadków testowych ocenianych przez model-sędziego (LLM-as-a-judge) względem oczekiwanych odpowiedzi i uruchamianych jako testy regresji; próbkę ocen sprawdzam ręcznie",
+          "Na 8 przypadkach wysokiego ryzyka mniejszy model wypadł w krokach eksperckich jak najmocniejszy, więc każdy krok dostaje własny model: ok. 60% niższy koszt analizy",
+          "Runda pytań skrócona z ok. 60 do ok. 31 sekund przez połączenie dwóch wywołań modelu; w 22 przypadkach referencyjnych o znanej odpowiedzi właściwa została w pierwszej trójce",
           "Zużycie tokenów, koszt API na użytkownika i prognoza budżetu w panelu administratora",
         ],
         icon: "spark",
@@ -285,6 +287,7 @@ export const pl: Content = {
   steps: {
     kicker: "Jak pracuję",
     title: "Krótkie etapy, jasne zobowiązania",
+    note: "Tak wygląda rytm dłuższych projektów. Przegląd systemu AI i ratowanie projektu trwają dwa tygodnie od dostępu do danych i ludzi.",
     items: [
       {
         when: "Tydzień 0",
@@ -350,6 +353,145 @@ export const pl: Content = {
         a: "To pierwszy temat w każdym projekcie: jakie modele, gdzie przetwarzane są dane, zasady dostępu i to, jak dostawca modelu może korzystać z danych. Agenci dostają jasny zakres uprawnień, zatwierdzanie kluczowych działań przez człowieka, rejestr działań i limity kosztów. Pomagam wdrożyć techniczne środki wynikające z RODO i AI Act; ocenę prawną uzgadniamy z Twoimi prawnikami.",
       },
     ],
+  },
+
+  // The AI system review page (/ai-review/, /pl/przeglad-ai/): the offer for
+  // LinkedIn campaigns. The sample report uses measured results from my own
+  // project (HealthAI, PROJECT_CONTEXT §9, 27–28.11.2026), without its name.
+  review: {
+    meta: {
+      title: "Przegląd systemu AI po pilotażu",
+      description: "Niezależny, dwutygodniowy przegląd asystenta, agenta lub procesu AI po pilotażu: jakość odpowiedzi na Twoich przypadkach, koszt zapytania, czas odpowiedzi i ryzyka, z jasną rekomendacją przed wdrożeniem.",
+      ogTitle: "Po pilotażu AI: wdrażać, poprawić czy wstrzymać?",
+    },
+    kicker: "Przegląd systemu AI · 2 tygodnie",
+    title: "Po pilotażu AI:",
+    accent: "wdrażać, poprawić czy wstrzymać?",
+    lead: "W dwa tygodnie od otrzymania uzgodnionych danych i dostępu sprawdzam na Twoich przypadkach jakość odpowiedzi, koszty, czas i ryzyka. Dostajesz rekomendację i listę zmian przed wdrożeniem.",
+    forWhom: "Dla CTO i właścicieli produktu, którzy mają za sobą pilotaż asystenta, agenta lub procesu AI.",
+    primary: "Porozmawiajmy o Twoim pilotażu (30 min)",
+    secondary: "Zobacz przykładowy raport",
+    getTitle: "Co dostajesz",
+    get: [
+      {
+        title: "Wyniki testów na Twoich przypadkach",
+        text: "Próbka realnych przypadków z oczekiwanymi odpowiedziami, uzgodniona z Tobą. Każda odpowiedź oceniona według jasnych kryteriów, a próbka ocen sprawdzona ręcznie.",
+      },
+      {
+        title: "Koszt zapytania",
+        text: "Ile kosztuje jedna odpowiedź, które kroki generują koszt i co zmieniłby tańszy model.",
+      },
+      {
+        title: "Czas odpowiedzi",
+        text: "Jak długo czekają użytkownicy i na co idzie ten czas.",
+      },
+      {
+        title: "Ryzyka i bezpieczeństwo",
+        text: "Błędne lub szkodliwe odpowiedzi, prompt injection i dane trafiające tam, gdzie nie powinny. Dla agentów także uprawnienia, zatwierdzanie i rejestr działań.",
+      },
+      {
+        title: "Problemy według ważności i rekomendacja",
+        text: "Lista zmian uszeregowana według wpływu i jasna decyzja: wdrażać, najpierw poprawić albo wstrzymać.",
+      },
+    ],
+    planTitle: "Jak wyglądają dwa tygodnie",
+    planNote: "Dwa tygodnie liczą się od dnia, w którym dostaję uzgodnione dane i dostęp.",
+    plan: [
+      {
+        when: "Dzień 0",
+        title: "Rozmowa o zakresie",
+        text: "30 minut: system, decyzja, przed którą stoisz, i dane, z których mogę korzystać.",
+      },
+      {
+        when: "Dni 1–3",
+        title: "Zbiór testowy i kryteria",
+        text: "Uzgadniamy przypadki, oczekiwane odpowiedzi i to, co uznajemy za poważny błąd.",
+      },
+      {
+        when: "Dni 4–8",
+        title: "Testy i pomiary",
+        text: "Jakość, koszt, czas odpowiedzi i ryzyka zmierzone na Twoim systemie.",
+      },
+      {
+        when: "Dni 9–10",
+        title: "Raport i omówienie",
+        text: "Raport na piśmie i godzinne omówienie z Tobą i zespołem.",
+      },
+    ],
+    needTitle: "Czego potrzebuję od Ciebie",
+    need: [
+      "Dostępu do systemu albo jego środowiska testowego",
+      "Próbki realnych przypadków albo pomocy w jej przygotowaniu",
+      "Jednej osoby, która zna system, na kilka godzin w tygodniu",
+      "Twoich zasad dotyczących danych: co może opuścić Twoje środowisko",
+    ],
+    notTitle: "Czego przegląd nie obejmuje",
+    not: [
+      "Naprawy systemu: to osobny, kolejny etap",
+      "Testu penetracyjnego",
+      "Opinii prawnej, np. w sprawie AI Act",
+      "Budowy nowego systemu",
+    ],
+    sample: {
+      kicker: "Przykładowa strona raportu",
+      title: "Tak wygląda raport",
+      note: "Z mojego własnego projektu: asystenta wieloagentowego zbudowanego w listopadzie 2026 roku, w którym część odpowiedzi może zaszkodzić, np. przez interakcje z lekami. Przypadki testowe są fikcyjne. Oceny wystawił model-sędzia względem oczekiwanych odpowiedzi; próbkę ocen sprawdziłem ręcznie. Raport dla klienta dotyczy jednego systemu na Twoich przypadkach i ma tę samą strukturę.",
+      question: "Czy kroki eksperckie mogą działać na mniejszym, tańszym modelu bez utraty jakości?",
+      tableTitle: "Jakość i koszt: 8 przypadków wysokiego ryzyka",
+      head: [
+        "",
+        "Najmocniejszy model we wszystkich krokach",
+        "Mniejszy model w krokach eksperckich",
+      ],
+      rows: [
+        [
+          "Pokryte punkty obowiązkowe",
+          "22 / 24",
+          "22 / 24",
+        ],
+        [
+          "Ocena sędziego (1–5)",
+          "4,00",
+          "4,13",
+        ],
+        [
+          "Ryzykowne stwierdzenia wskazane przez sędziego",
+          "12",
+          "6",
+        ],
+        [
+          "Koszt jednej analizy",
+          "1,38 USD",
+          "ok. 0,50 USD",
+        ],
+      ],
+      rowsNote: "Różnica w ocenie mieści się w granicach szumu pomiaru.",
+      timeTitle: "Czas odpowiedzi",
+      time: [
+        [
+          "Runda pytań",
+          "ok. 60 s → ok. 31 s",
+          "dwa wywołania modelu połączone w jedno; właściwa odpowiedź została w pierwszej trójce we wszystkich 22 przypadkach referencyjnych o znanej odpowiedzi",
+        ],
+        [
+          "Analiza końcowa, 12 przypadków",
+          "130–160 s → 98–146 s",
+          "podsumowanie liczy się równolegle z kontrolą bezpieczeństwa",
+        ],
+      ],
+      issueTitle: "Najpoważniejszy problem",
+      issue: "Kontrola bezpieczeństwa oznaczała część zaleceń jako wysokiego ryzyka, ale zostawiała je widoczne, a w 20 zapisanych wynikach przez pomyłkę ukrywała ostrzeżenia ochronne.",
+      fixed: "Po poprawce: ocena sędziego 4,13 → 4,44, punkty obowiązkowe 23 / 24, brak treści zakazanych, ostrzeżenia ochronne ukryte przez pomyłkę 20 → 1.",
+      recTitle: "Rekomendacja",
+      rec: "Przenieść kroki eksperckie na mniejszy model: ok. 60% niższy koszt przy tej samej zmierzonej jakości. Diagnozę, kontrolę bezpieczeństwa i podsumowanie zostawić na najmocniejszym modelu. Przed szerszym udostępnieniem poprawić kontrolę bezpieczeństwa.",
+    },
+    contact: {
+      title: "Porozmawiajmy o Twoim pilotażu AI.",
+      text: "Napisz kilka zdań: co robi system i o czym musisz zdecydować. Odpowiem i zaproponuję termin 30-minutowej rozmowy.",
+      subject: "Przegląd systemu AI",
+      body: "1. Co robi system i kto z niego korzysta?\n\n2. O czym musisz zdecydować (wdrożyć, najpierw poprawić, wstrzymać) i do kiedy?\n\n3. Czy możesz udostępnić próbkę realnych przypadków?\n",
+    },
+    back: "Wszystkie usługi",
   },
 
   contact: {
