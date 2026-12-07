@@ -75,7 +75,7 @@ function BodyEn({ email }: { email: React.ReactNode }) {
           To understand how the website is used, I use Umami Cloud, a privacy-focused analytics service provided by
           Umami Software, Inc. It does not use cookies, does not store anything on your device and does not track you
           across other websites. For each visit it records: pages visited, the referring website, browser, operating
-          system, device type, country, the language version viewed, and clicks on key buttons and links (for example
+          system, device type, country and city (estimated from your IP address), the language version viewed, and clicks on key buttons and links (for example
           &ldquo;Request a call&rdquo; or an engagement). To tell visits apart, Umami derives a session identifier from,
           among other things, your IP address and browser details, combined with a value that changes regularly; your
           IP address itself is not stored, and the identifier cannot be used to recognise you over a longer period.
@@ -177,7 +177,7 @@ function BodyPl({ email }: { email: React.ReactNode }) {
           Aby wiedzieć, jak strona jest używana, korzystam z Umami Cloud – usługi analitycznej nastawionej na
           prywatność, świadczonej przez Umami Software, Inc. Nie używa ona plików cookie, nie zapisuje niczego na Twoim
           urządzeniu i nie śledzi Cię na innych stronach. Przy każdej wizycie rejestruje: odwiedzone strony, stronę, z
-          której przyszedłeś, przeglądarkę, system operacyjny, rodzaj urządzenia, kraj, wersję językową oraz
+          której przyszedłeś, przeglądarkę, system operacyjny, rodzaj urządzenia, kraj i miasto (ustalone na podstawie adresu IP), wersję językową oraz
           kliknięcia kluczowych przycisków i linków (np. „Umów rozmowę” albo wybraną formę współpracy). Aby odróżnić
           wizyty, Umami tworzy identyfikator sesji m.in. z adresu IP i danych przeglądarki, połączonych z regularnie
           zmienianą wartością; sam adres IP nie jest zapisywany, a identyfikator nie pozwala rozpoznać Cię w dłuższym
